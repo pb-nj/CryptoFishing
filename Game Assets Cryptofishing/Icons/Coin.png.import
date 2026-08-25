@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpcqdaeioutgr"
-path="res://.godot/imported/Coin.png-51633b48f1a0dceecccde57cda317977.ctex"
+uid="uid://70pu41h4lual"
+path="res://.godot/imported/Coin.png-2f04a40bca7742b9f78a19bfda94e65b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Coin.png"
-dest_files=["res://.godot/imported/Coin.png-51633b48f1a0dceecccde57cda317977.ctex"]
+source_file="res://Game Assets Cryptofishing/Icons/Coin.png"
+dest_files=["res://.godot/imported/Coin.png-2f04a40bca7742b9f78a19bfda94e65b.ctex"]
 
 [params]
 

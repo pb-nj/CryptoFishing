@@ -133,45 +133,44 @@ func retrieve()->void:
 	await get_tree().create_timer(0.7).timeout
 	is_fishing = false
 
+func _input(event):
+	if event.is_action_pressed("fish") and InteractionManager.can_interact and not is_reeling:
+		if not is_fishing:
+			cast_rod()
+		else:
+			retrieve()
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var velocity = Vector2.ZERO
-	
-	if not is_reeling:
-		if Input.is_action_just_pressed("fish") and InteractionManager.can_interact:
-			if not is_fishing:
-				cast_rod()
-			else:
-				retrieve()
+
+	if not is_fishing and InteractionManager.can_interact and not is_reeling:
 		
+		$AnimatedSprite2D.play()
 		
-		if not is_fishing and InteractionManager.can_interact:
-			
-			$AnimatedSprite2D.play()
-			
-			if Input.is_action_pressed("move_right"):
-				velocity.x += 1
-				$AnimatedSprite2D.animation = "walk right"
-				orientation = 2
-				#print("moving right")
-			elif Input.is_action_pressed("move_left"):
-				velocity.x -= 1
-				$AnimatedSprite2D.animation = "walk left"
-				orientation = 3
-				#print("moving left")
-			elif Input.is_action_pressed("move_down"):
-				velocity.y += 1
-				$AnimatedSprite2D.animation = "walk down"
-				orientation = 0
-				#print("moving down")
-			elif Input.is_action_pressed("move_up"):
-				velocity.y -= 1
-				$AnimatedSprite2D.animation = "walk up"
-				orientation = 1
-				#print("moving up")
-			else:
-				# play idle animation
-				$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
-				#print("idle")
-			velocity = velocity.normalized() * speed
-			position += velocity * delta
+		if Input.is_action_pressed("move_right"):
+			velocity.x += 1
+			$AnimatedSprite2D.animation = "walk right"
+			orientation = 2
+			#print("moving right")
+		elif Input.is_action_pressed("move_left"):
+			velocity.x -= 1
+			$AnimatedSprite2D.animation = "walk left"
+			orientation = 3
+			#print("moving left")
+		elif Input.is_action_pressed("move_down"):
+			velocity.y += 1
+			$AnimatedSprite2D.animation = "walk down"
+			orientation = 0
+			#print("moving down")
+		elif Input.is_action_pressed("move_up"):
+			velocity.y -= 1
+			$AnimatedSprite2D.animation = "walk up"
+			orientation = 1
+			#print("moving up")
+		else:
+			# play idle animation
+			$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
+			#print("idle")
+		velocity = velocity.normalized() * speed
+		position += velocity * delta

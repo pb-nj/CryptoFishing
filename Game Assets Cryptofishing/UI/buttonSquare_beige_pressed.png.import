@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://prw30b1cvkv5"
-path="res://.godot/imported/panel_beige.png-d0fb1b0037de0d546be51ea743eb8a21.ctex"
+uid="uid://chkvo8dq1ahxl"
+path="res://.godot/imported/buttonSquare_beige_pressed.png-a0e6d7cee0d236c7327396cc75492bfc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/panel_beige.png"
-dest_files=["res://.godot/imported/panel_beige.png-d0fb1b0037de0d546be51ea743eb8a21.ctex"]
+source_file="res://Game Assets Cryptofishing/UI/buttonSquare_beige_pressed.png"
+dest_files=["res://.godot/imported/buttonSquare_beige_pressed.png-a0e6d7cee0d236c7327396cc75492bfc.ctex"]
 
 [params]
 

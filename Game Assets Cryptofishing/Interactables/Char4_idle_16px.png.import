@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brokhr4gjl7xp"
-path="res://.godot/imported/iconCross_beige.png-1ae3c312c504e42445d6cbb44c37ad64.ctex"
+uid="uid://uha1dc2pgi5f"
+path="res://.godot/imported/Char4_idle_16px.png-197506cea365526c4aeb1810f48f20d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/iconCross_beige.png"
-dest_files=["res://.godot/imported/iconCross_beige.png-1ae3c312c504e42445d6cbb44c37ad64.ctex"]
+source_file="res://Game Assets Cryptofishing/Interactables/Char4_idle_16px.png"
+dest_files=["res://.godot/imported/Char4_idle_16px.png-197506cea365526c4aeb1810f48f20d5.ctex"]
 
 [params]
 

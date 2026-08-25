@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nqp530etfhoc"
-path="res://.godot/imported/buttonLong_beige.png-660b87d953cabea255caae6179911a40.ctex"
+uid="uid://c8vd6gvgkyxee"
+path="res://.godot/imported/char1_fishingrod_animation_32x32.png-ad279cc1f9cd793ca160cdf52f36b13c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/buttonLong_beige.png"
-dest_files=["res://.godot/imported/buttonLong_beige.png-660b87d953cabea255caae6179911a40.ctex"]
+source_file="res://Game Assets Cryptofishing/Player Sprites/char1_fishingrod_animation_32x32.png"
+dest_files=["res://.godot/imported/char1_fishingrod_animation_32x32.png-ad279cc1f9cd793ca160cdf52f36b13c.ctex"]
 
 [params]
 

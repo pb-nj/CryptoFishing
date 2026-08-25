@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7v4xd05yecw7"
-path="res://.godot/imported/Shore_TS_Animated_16x16.png-4cb417f0368820c49bc0211d8ebfe2d5.ctex"
+uid="uid://b7fkqln5inipo"
+path="res://.godot/imported/Char1_idle_16px.png-edb2ce2052e5144b6e385d756901e0ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Shore_TS_Animated_16x16.png"
-dest_files=["res://.godot/imported/Shore_TS_Animated_16x16.png-4cb417f0368820c49bc0211d8ebfe2d5.ctex"]
+source_file="res://Game Assets Cryptofishing/Player Sprites/Char1_idle_16px.png"
+dest_files=["res://.godot/imported/Char1_idle_16px.png-edb2ce2052e5144b6e385d756901e0ab.ctex"]
 
 [params]
 

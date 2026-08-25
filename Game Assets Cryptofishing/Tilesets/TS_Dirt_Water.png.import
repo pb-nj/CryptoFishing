@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlf3y3vrdovut"
-path="res://.godot/imported/Char4_idle_16px.png-cbcbcd161d92602de330bd4f72b474fd.ctex"
+uid="uid://b2n5ywlmmyu86"
+path="res://.godot/imported/TS_Dirt_Water.png-dca3c722d9c03106dd98b136f0cfae64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Char4_idle_16px.png"
-dest_files=["res://.godot/imported/Char4_idle_16px.png-cbcbcd161d92602de330bd4f72b474fd.ctex"]
+source_file="res://Game Assets Cryptofishing/Tilesets/TS_Dirt_Water.png"
+dest_files=["res://.godot/imported/TS_Dirt_Water.png-dca3c722d9c03106dd98b136f0cfae64.ctex"]
 
 [params]
 
