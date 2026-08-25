@@ -122,6 +122,7 @@ func reel_in()->void:
 		space = ""
 	print( "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() )
 	
+	
 	is_reeling = false
 	retrieve()
 	
