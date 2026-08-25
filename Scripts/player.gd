@@ -1,0 +1,176 @@
+extends CharacterBody2D
+
+const speed = 50
+var orientation = 0 # 0-3 ["down","up","right","left"]
+var is_fishing = false
+var is_reeling = false
+
+var catch_chance_level = 6
+var durability_level = 0
+var bait_level = 7
+
+var gold = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+func cast_rod() -> void:
+	'''Causes fisher to fish'''
+	is_fishing = true
+	$AnimatedSprite2D.animation = ["fish down", "fish up", "fish right", "fish left"][orientation]
+	#await get_tree().create_timer(3.0).timeout
+	#reel_in()
+	$FishingTimer.start()
+
+func fish_chance_check():
+	if randi_range(1,100) <= Global.catch_chance_levels[catch_chance_level]:
+		$FishingTimer.stop()
+		reel_in()
+		
+
+
+func reel_in()->void:
+	is_reeling = true
+	$AnimatedSprite2D.animation = ["pulling down", "pulling up", "pulling right", "pulling left"][orientation]
+	$AnimatedSprite2D.play()
+	await get_tree().create_timer(1.0).timeout
+	
+	var answer = ""
+	var fish 
+	# reeling in begins
+	
+	# create timer that ticks down on screen whilst you reel
+	
+	# while timer is still ticking and you haven't answered the question...do the following
+	if answer == "":
+		# generate a fish to reel in based on rod abilities 
+		if Global.bait_levels[bait_level] == [100000]:
+			fish = Global.Fish.new(Global.legendary_fish_types.pick_random(),"Basic","")
+		else:
+			
+			var type
+			if randi_range(1,1000) == 1:
+				type = Global.ultra_rare_fish_types.pick_random()
+			elif randi_range(1,100) == 1:
+				type = Global.rare_fish_types.pick_random()
+			else:
+				type = Global.ordinary_fish_types.pick_random()
+			
+			var size: String 
+			var random = randi_range(1,100)
+			
+			# generate size
+			if random <= 1:
+				size = "Infinitesimally Small"
+			elif random <= 2:
+				size = "Colossal"
+			elif random <= 7:
+				size = "Little"
+			elif random <= 12:
+				size = "Big"
+			else:
+				size = ""
+			
+			# generate rarity
+			var bait_stats = Global.bait_levels[bait_level]
+			var compiled_stats = [0,0,0,0,0,0]
+			var rarity: String
+			var rand = randi_range(1,100)
+			
+			for i in range(len(bait_stats)):
+				if i != 0:
+					compiled_stats[i] = bait_stats[i] + compiled_stats[i-1] 
+				else:
+					compiled_stats[i] = bait_stats[i]
+			
+			if rand <= compiled_stats[0]:
+				rarity = "Basic"
+			elif rand <= compiled_stats[1]:
+				rarity = "Shimmering"
+			elif rand <= compiled_stats[2]:
+				rarity = "Glittering"
+			elif rand <= compiled_stats[3]:
+				rarity = "Glowing"
+			elif rand <= compiled_stats[4]:
+				rarity = "Divine"
+			elif rand <= compiled_stats[5]:
+				rarity = "Sigma"
+			
+			# the fish is generated
+			fish = Global.Fish.new(type, rarity, size)
+
+			
+		# based on fish difficulty display math question
+		var difficulty = fish.get_difficulty()
+		var question_answer = Global.generate_question(difficulty)
+		print(question_answer[0])
+		
+		await get_tree().create_timer(5.0).timeout
+		
+		print(question_answer[1])
+		
+		# allow user input for question
+	
+	# is answer equal to string version of answer??
+	
+	# if you got the question add money equal to the fish to your account and display fish on screen
+	# along with flavour text and value. Flavour text in special colour based on rarity
+	var space = " "
+	if fish.get_size() == "":
+		space = ""
+	print( "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() )
+	
+	is_reeling = false
+	retrieve()
+	
+func retrieve()->void:
+	$AnimatedSprite2D.play()
+	$AnimatedSprite2D.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
+	$FishingTimer.stop()
+	await get_tree().create_timer(0.7).timeout
+	is_fishing = false
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	var velocity = Vector2.ZERO
+	
+	if not is_reeling:
+		if Input.is_action_just_pressed("fish") and InteractionManager.can_interact:
+			if not is_fishing:
+				cast_rod()
+			else:
+				retrieve()
+		
+		
+		if not is_fishing and InteractionManager.can_interact:
+			
+			$AnimatedSprite2D.play()
+			
+			if Input.is_action_pressed("move_right"):
+				velocity.x += 1
+				$AnimatedSprite2D.animation = "walk right"
+				orientation = 2
+				#print("moving right")
+			elif Input.is_action_pressed("move_left"):
+				velocity.x -= 1
+				$AnimatedSprite2D.animation = "walk left"
+				orientation = 3
+				#print("moving left")
+			elif Input.is_action_pressed("move_down"):
+				velocity.y += 1
+				$AnimatedSprite2D.animation = "walk down"
+				orientation = 0
+				#print("moving down")
+			elif Input.is_action_pressed("move_up"):
+				velocity.y -= 1
+				$AnimatedSprite2D.animation = "walk up"
+				orientation = 1
+				#print("moving up")
+			else:
+				# play idle animation
+				$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
+				#print("idle")
+			velocity = velocity.normalized() * speed
+			position += velocity * delta
