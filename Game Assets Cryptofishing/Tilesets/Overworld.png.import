@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbi1ax27mcxsn"
-path="res://.godot/imported/TS_Water.png-45f2da4cb061f49ac13fb97dd5e1e08c.ctex"
+uid="uid://brc4lnn21klch"
+path="res://.godot/imported/Overworld.png-ffa43efbfa25bc4b553596c07bccb8b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Tilesets/TS_Water.png"
-dest_files=["res://.godot/imported/TS_Water.png-45f2da4cb061f49ac13fb97dd5e1e08c.ctex"]
+source_file="res://Game Assets Cryptofishing/Tilesets/Overworld.png"
+dest_files=["res://.godot/imported/Overworld.png-ffa43efbfa25bc4b553596c07bccb8b8.ctex"]
 
 [params]
 

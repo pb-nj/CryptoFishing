@@ -533,12 +533,18 @@ radius = 7.0
 height = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=873631473 groups=["player"]]
+z_index = 2
 collision_layer = 2
 script = ExtResource("1_vgqql")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1251287040]
 sprite_frames = SubResource("SpriteFrames_nopwu")
-animation = &"idle down"
+animation = &"fish right"
+frame = 2
+frame_progress = 1.0
+
+[node name="tileMarker" type="Marker2D" parent="AnimatedSprite2D" unique_id=951340723]
+position = Vector2(15, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262808008]
 position = Vector2(1.4901161e-08, 0)

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const speed = 50.0
+const speed = 75.0
 var orientation = 0 # 0-3 ["down","up","right","left"]
 var is_fishing = false
 var is_reeling = false
@@ -11,6 +11,11 @@ var bait_level = 7
 
 var gold = 0
 
+@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var fishing_timer = $FishingTimer
+@onready var tile_marker = $AnimatedSprite2D/tileMarker
+@onready var tileMap = get_parent().find_child("Layer0")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -19,22 +24,34 @@ func _ready() -> void:
 func cast_rod() -> void:
 	'''Causes fisher to fish'''
 	is_fishing = true
-	$AnimatedSprite2D.animation = ["fish down", "fish up", "fish right", "fish left"][orientation]
+	animated_sprite_2d.animation = ["fish down", "fish up", "fish right", "fish left"][orientation]
 	#await get_tree().create_timer(3.0).timeout
 	#reel_in()
-	$FishingTimer.start()
+	
+	if get_tile_data() == "water":
+		fishing_timer.start()
+	else:
+		await get_tree().create_timer(0.3).timeout
+
+		retrieve()
+
+func get_tile_data():
+	var searchPosition = tileMap.local_to_map(tile_marker.global_position)
+	var data = tileMap.get_cell_tile_data(searchPosition)
+	if data:
+		return data.get_custom_data("type")
 
 func fish_chance_check():
 	if randi_range(1,100) <= Global.catch_chance_levels[catch_chance_level]:
-		$FishingTimer.stop()
+		fishing_timer.stop()
 		reel_in()
 		
 
 
 func reel_in()->void:
 	is_reeling = true
-	$AnimatedSprite2D.animation = ["pulling down", "pulling up", "pulling right", "pulling left"][orientation]
-	$AnimatedSprite2D.play()
+	animated_sprite_2d.animation = ["pulling down", "pulling up", "pulling right", "pulling left"][orientation]
+	animated_sprite_2d.play()
 	await get_tree().create_timer(1.0).timeout
 	
 	var answer = ""
@@ -127,9 +144,9 @@ func reel_in()->void:
 	retrieve()
 	
 func retrieve()->void:
-	$AnimatedSprite2D.play()
-	$AnimatedSprite2D.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
-	$FishingTimer.stop()
+	animated_sprite_2d.play()
+	animated_sprite_2d.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
+	fishing_timer.stop()
 	await get_tree().create_timer(0.7).timeout
 	
 	is_fishing = false
@@ -150,31 +167,40 @@ func _move_state(delta):
 		cast_rod()
 		return
 	
-	$AnimatedSprite2D.play()
+	animated_sprite_2d.play()
 		
 	if Input.is_action_pressed("move_right"):
 		velocity.x += 1
-		$AnimatedSprite2D.animation = "walk right"
+		animated_sprite_2d.animation = "walk right"
 		orientation = 2
 		#print("moving right")
+		tile_marker.position = Vector2(15.0, 0.0)
+		
 	elif Input.is_action_pressed("move_left"):
 		velocity.x -= 1
-		$AnimatedSprite2D.animation = "walk left"
+		animated_sprite_2d.animation = "walk left"
 		orientation = 3
 		#print("moving left")
+		tile_marker.position = Vector2(-15.0, 0.0)
+		
 	elif Input.is_action_pressed("move_down"):
 		velocity.y += 1
-		$AnimatedSprite2D.animation = "walk down"
+		animated_sprite_2d.animation = "walk down"
 		orientation = 0
 		#print("moving down")
+		
+		tile_marker.position = Vector2(0.0, 15.0)
+	
 	elif Input.is_action_pressed("move_up"):
 		velocity.y -= 1
-		$AnimatedSprite2D.animation = "walk up"
+		animated_sprite_2d.animation = "walk up"
 		orientation = 1
 		#print("moving up")
+		
+		tile_marker.position = Vector2(0.0, -15.0)
 	else:
 		# play idle animation
-		$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
+		animated_sprite_2d.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
 		#print("idle")
 	velocity = velocity * speed 
 	move_and_slide()

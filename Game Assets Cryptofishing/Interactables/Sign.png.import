@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r0c8gberprtd"
-path="res://.godot/imported/water_misc_16x16.png-19a71f270314c20e8a85836ac7edf30a.ctex"
+uid="uid://d0ut6ln2q36wm"
+path="res://.godot/imported/Sign.png-593d7a26296d7cb5d11ed6a7b208cb1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Tilesets/water_misc_16x16.png"
-dest_files=["res://.godot/imported/water_misc_16x16.png-19a71f270314c20e8a85836ac7edf30a.ctex"]
+source_file="res://Game Assets Cryptofishing/Interactables/Sign.png"
+dest_files=["res://.godot/imported/Sign.png-593d7a26296d7cb5d11ed6a7b208cb1d.ctex"]
 
 [params]
 
