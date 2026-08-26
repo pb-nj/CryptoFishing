@@ -131,46 +131,61 @@ func retrieve()->void:
 	$AnimatedSprite2D.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
 	$FishingTimer.stop()
 	await get_tree().create_timer(0.7).timeout
+	
 	is_fishing = false
+	InteractionManager.can_interact = true
 
-func _input(event):
-	if event.is_action_pressed("fish") and InteractionManager.can_interact and not is_reeling:
-		if not is_fishing:
-			cast_rod()
-		else:
-			retrieve()
+
+func _fishing_state():
+	
+	if Input.is_action_just_pressed("fish") and not is_reeling:
+		retrieve()
+		
+
+func _move_state(delta):
+	var velocity = Vector2.ZERO
+	
+	$AnimatedSprite2D.play()
+		
+	if Input.is_action_pressed("move_right"):
+		velocity.x += 1
+		$AnimatedSprite2D.animation = "walk right"
+		orientation = 2
+		#print("moving right")
+	elif Input.is_action_pressed("move_left"):
+		velocity.x -= 1
+		$AnimatedSprite2D.animation = "walk left"
+		orientation = 3
+		#print("moving left")
+	elif Input.is_action_pressed("move_down"):
+		velocity.y += 1
+		$AnimatedSprite2D.animation = "walk down"
+		orientation = 0
+		#print("moving down")
+	elif Input.is_action_pressed("move_up"):
+		velocity.y -= 1
+		$AnimatedSprite2D.animation = "walk up"
+		orientation = 1
+		#print("moving up")
+	else:
+		# play idle animation
+		$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
+		#print("idle")
+	velocity = velocity.normalized() * speed
+	position += velocity * delta
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var velocity = Vector2.ZERO
-
+	
+	# IMPORTANT: This has to occurs first or else character will immediately retrieve when they cast the rod
+	if is_fishing:
+		_fishing_state()
+	
+	# enter fishing state
+	if Input.is_action_just_pressed("fish") and InteractionManager.can_interact and not is_reeling and not is_fishing:
+		InteractionManager.can_interact = false
+		cast_rod()
+	
 	if not is_fishing and InteractionManager.can_interact and not is_reeling:
+		_move_state(delta)
 		
-		$AnimatedSprite2D.play()
-		
-		if Input.is_action_pressed("move_right"):
-			velocity.x += 1
-			$AnimatedSprite2D.animation = "walk right"
-			orientation = 2
-			#print("moving right")
-		elif Input.is_action_pressed("move_left"):
-			velocity.x -= 1
-			$AnimatedSprite2D.animation = "walk left"
-			orientation = 3
-			#print("moving left")
-		elif Input.is_action_pressed("move_down"):
-			velocity.y += 1
-			$AnimatedSprite2D.animation = "walk down"
-			orientation = 0
-			#print("moving down")
-		elif Input.is_action_pressed("move_up"):
-			velocity.y -= 1
-			$AnimatedSprite2D.animation = "walk up"
-			orientation = 1
-			#print("moving up")
-		else:
-			# play idle animation
-			$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
-			#print("idle")
-		velocity = velocity.normalized() * speed
-		position += velocity * delta
