@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const speed = 50
+const speed = 50.0
 var orientation = 0 # 0-3 ["down","up","right","left"]
 var is_fishing = false
 var is_reeling = false
@@ -143,7 +143,12 @@ func _fishing_state():
 		
 
 func _move_state(delta):
-	var velocity = Vector2.ZERO
+	velocity = Vector2.ZERO
+	
+	if Input.is_action_just_pressed("fish"):
+		InteractionManager.can_interact = false
+		cast_rod()
+		return
 	
 	$AnimatedSprite2D.play()
 		
@@ -171,20 +176,15 @@ func _move_state(delta):
 		# play idle animation
 		$AnimatedSprite2D.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
 		#print("idle")
-	velocity = velocity.normalized() * speed
-	position += velocity * delta
+	velocity = velocity * speed 
+	move_and_slide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 	# IMPORTANT: This has to occurs first or else character will immediately retrieve when they cast the rod
 	if is_fishing:
 		_fishing_state()
-	
-	# enter fishing state
-	if Input.is_action_just_pressed("fish") and InteractionManager.can_interact and not is_reeling and not is_fishing:
-		InteractionManager.can_interact = false
-		cast_rod()
 	
 	if not is_fishing and InteractionManager.can_interact and not is_reeling:
 		_move_state(delta)
