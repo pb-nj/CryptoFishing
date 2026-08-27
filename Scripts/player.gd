@@ -4,6 +4,7 @@ const speed = 75.0
 var orientation = 0 # 0-3 ["down","up","right","left"]
 var is_fishing = false
 var is_reeling = false
+var is_reading = false
 
 var catch_chance_level = 6
 var durability_level = 0
@@ -11,6 +12,7 @@ var bait_level = 7
 
 var gold = 0
 
+@export var fish_caught_scene: PackedScene
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var fishing_timer = $FishingTimer
 @onready var tile_marker = $AnimatedSprite2D/tileMarker
@@ -133,20 +135,41 @@ func reel_in()->void:
 	# is answer equal to string version of answer??
 	
 	# if you got the question add money equal to the fish to your account and display fish on screen
-	# along with flavour text and value. Flavour text in special colour based on rarity
-	var space = " "
-	if fish.get_size() == "":
-		space = ""
-	print( "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() )
 	
+	
+	retrieve(fish)
+	
+func retrieve(fish = null)->void:
 	
 	is_reeling = false
-	retrieve()
 	
-func retrieve()->void:
 	animated_sprite_2d.play()
 	animated_sprite_2d.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
 	fishing_timer.stop()
+	
+	if fish:
+		
+		# along with flavour text and value. Flavour text in special colour based on rarity
+		var space = " "
+		if fish.get_size() == "":
+			space = ""
+		
+		var text =  "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() 
+		
+		# create scene and set properties
+		var panel = fish_caught_scene.instantiate()
+		
+		# add fish image
+		
+		#add to tree
+		get_parent().add_child(panel)
+		panel.text_label.set_text(text)
+		
+		# display text
+		panel.display_text()
+		
+		# if player chooses to skip or click it ends
+		
 	await get_tree().create_timer(0.7).timeout
 	
 	is_fishing = false

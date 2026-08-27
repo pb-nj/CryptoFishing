@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://hm8y5wuheu0c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ayvd"]
+bg_color = Color(0, 0.72, 0.21599998, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_3ayvd")
