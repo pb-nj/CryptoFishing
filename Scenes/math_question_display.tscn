@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c8ukhem83nwc6"]
+
+[ext_resource type="Script" uid="uid://1b20exwvdwby" path="res://Scripts/math_question_display.gd" id="1_oo1xj"]
+[ext_resource type="StyleBox" uid="uid://6y1dyiwmv1mm" path="res://styles/beige_panel_theme.tres" id="2_i1chb"]
+[ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_panel_theme.tres" id="3_xieha"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo1xj"]
+content_margin_left = 25.0
+content_margin_top = 10.0
+content_margin_right = 25.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9409609, 0.8322612, 0.6291019, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oo1xj"]
+
+[node name="MathQuestionDisplay" type="CanvasLayer" unique_id=507015958]
+script = ExtResource("1_oo1xj")
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1955501326]
+z_index = 1
+offset_left = 888.0
+offset_top = 463.0
+offset_right = 961.0
+offset_bottom = 538.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oo1xj")
+
+[node name="Label" type="Label" parent="PanelContainer2" unique_id=950094660]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=862645227]
+custom_minimum_size = Vector2(700, 400)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -29.0
+offset_right = 34.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_i1chb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1805586268]
+layout_mode = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=344963209]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("3_xieha")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer3" unique_id=1205499747]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="LineEdit" type="LineEdit" parent="PanelContainer/VBoxContainer" unique_id=1321791667]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oo1xj")
+placeholder_text = "Type your answer here"
+alignment = 1
+caret_blink = true
+caret_blink_interval = 0.4
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=991475261]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1427561236]
+custom_minimum_size = Vector2(50, 350)
+offset_left = 902.0
+offset_top = 177.0
+offset_right = 952.0
+offset_bottom = 477.0
+rotation = 6.2831855
+value = 30.0
+show_percentage = false
