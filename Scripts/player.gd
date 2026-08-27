@@ -12,7 +12,7 @@ var bait_level = 7
 
 var gold = 0
 
-@export var fish_caught_scene: PackedScene
+@export var fish_caught_panel: PackedScene
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var fishing_timer = $FishingTimer
 @onready var tile_marker = $AnimatedSprite2D/tileMarker
@@ -141,8 +141,6 @@ func reel_in()->void:
 	
 func retrieve(fish = null)->void:
 	
-	is_reeling = false
-	
 	animated_sprite_2d.play()
 	animated_sprite_2d.animation = ["retrieve down", "retrieve up", "retrieve right", "retrieve left"][orientation]
 	fishing_timer.stop()
@@ -157,21 +155,24 @@ func retrieve(fish = null)->void:
 		var text =  "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() 
 		
 		# create scene and set properties
-		var panel = fish_caught_scene.instantiate()
+		var panel = fish_caught_panel.instantiate()
 		
 		# add fish image
 		
 		#add to tree
-		get_parent().add_child(panel)
+		get_tree().root.add_child(panel)
 		panel.text_label.set_text(text)
 		
 		# display text
-		panel.display_text()
+		await panel.display_text()
 		
-		# if player chooses to skip or click it ends
+		# waits for panel to be closed
+		await panel.closed
+		
 		
 	await get_tree().create_timer(0.7).timeout
 	
+	is_reeling = false
 	is_fishing = false
 	InteractionManager.can_interact = true
 

@@ -537,7 +537,7 @@ height = 16.0
 z_index = 2
 collision_layer = 2
 script = ExtResource("1_vgqql")
-fish_caught_scene = ExtResource("2_x3wgy")
+fish_caught_panel = ExtResource("2_x3wgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1251287040]
 sprite_frames = SubResource("SpriteFrames_nopwu")

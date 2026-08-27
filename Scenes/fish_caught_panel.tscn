@@ -4,20 +4,23 @@
 [ext_resource type="StyleBox" uid="uid://6y1dyiwmv1mm" path="res://styles/beige_theme.tres" id="1_tact1"]
 [ext_resource type="Texture2D" uid="uid://ca6rnbcafmkwf" path="res://Game Assets Cryptofishing/Fish Icons/tile_31.png" id="2_icf8q"]
 [ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="3_b8hpi"]
+[ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_theme.tres" id="3_j3g48"]
 
 [sub_resource type="Theme" id="Theme_j3g48"]
 PanelContainer/styles/panel = ExtResource("1_tact1")
 
-[node name="fishCaughtPanel" type="Control" unique_id=316316509]
+[node name="fishCaughtPanel" type="CanvasLayer" unique_id=1556623127]
+script = ExtResource("1_icf8q")
+
+[node name="Control" type="Control" parent="." unique_id=316316509]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_icf8q")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=771771266]
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=771771266]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
@@ -31,10 +34,10 @@ grow_horizontal = 2
 grow_vertical = 0
 theme = SubResource("Theme_j3g48")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1983606204]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer" unique_id=1983606204]
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/HBoxContainer" unique_id=472580374]
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer/HBoxContainer" unique_id=472580374]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "You caught a...
@@ -43,16 +46,17 @@ Flavour text"
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=1258875680]
+[node name="PanelContainer" type="PanelContainer" parent="Control/PanelContainer/HBoxContainer" unique_id=1258875680]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_j3g48")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/PanelContainer" unique_id=183261193]
+[node name="TextureRect" type="TextureRect" parent="Control/PanelContainer/HBoxContainer/PanelContainer" unique_id=183261193]
 layout_mode = 2
 texture = ExtResource("2_icf8q")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1331322126]
+[node name="PanelContainer2" type="PanelContainer" parent="Control" unique_id=1331322126]
 layout_mode = 0
 offset_left = 57.999996
 offset_top = 389.0
@@ -61,7 +65,7 @@ offset_bottom = 447.62875
 rotation = -0.08726646
 theme = ExtResource("3_b8hpi")
 
-[node name="Label" type="Label" parent="PanelContainer2" unique_id=372301516]
+[node name="Label" type="Label" parent="Control/PanelContainer2" unique_id=372301516]
 layout_mode = 2
 text = "Catch!"
 horizontal_alignment = 1
