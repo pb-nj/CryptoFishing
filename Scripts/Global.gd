@@ -9,6 +9,24 @@ const quality_modifiers = {
 	"Sigma" : 103
 }
 
+const quality_stars = {
+	"Basic" : 0,
+	"Shimmering" : 1,
+	"Glittering" : 2,
+	"Glowing" : 3,
+	"Divine" : 4,
+	"Sigma" : 5
+}
+
+const quality_colours = {
+	"Basic" : "white",
+	"Shimmering" : "#964B00",
+	"Glittering" : "#D9DADB",
+	"Glowing" : "#008689",
+	"Divine" : "#FFFF00",
+	"Sigma" : "#bc0c55"
+}
+
 const quality_difficulties = {
 	"Basic" : 1,
 	"Shimmering" : 2,
@@ -62,7 +80,7 @@ class Fish_type:
 	var flavour: String
 	var value: int
 	var difficulty: int
-	var image: String
+	var image
 	
 	func _init(fish_name: String, fish_flavour: String, fish_value: int, fish_strength: int, fish_image) -> void:
 		name = fish_name
@@ -124,6 +142,10 @@ class Fish:
 		return value
 
 var ordinary_fish_types = [
+	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this?!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"))
+]
+
+var temp_array_ordinary = [
 	Fish_type.new("Seaweed", "Maybe I should save this for dinner tonight if I manage to somehow pay off my debt...", 1, 0, "IMAGE"),
 	Fish_type.new("Clownfish", "Unfortunately Nemo doesn't sell for much on the crypto market.", 4, 0, "IMAGE"),
 	Fish_type.new("Starfish", "Wish upon this star with all my might that I'll get out of this 100 000$ debt that I'm in.", 7, 0, "IMAGE"),
@@ -137,18 +159,29 @@ var ordinary_fish_types = [
 ]
 
 var rare_fish_types = [
+	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this?!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"))
+	
+]
+
+var temp_array_rare = [
 	Fish_type.new("Treasure Chest", "Hey there's crypto gold in here! Wonder who would be dumb enough to drop this into the ocean.", 53, 2, "IMAGE"),
 	Fish_type.new("Golden Guppy", "A guppy made of pure gold??? It's so soft it's somehow just as malluble as a normal guppy! The Golden Guppy tells you of an even rarer fish...the Golden Shark.", 48, 2, "IMAGE")
 ]
 
 var ultra_rare_fish_types = [
+	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this?!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"))
+	
+]
+
+var temp_array_ultra_rare = [
 	Fish_type.new("Golden Shark", "Woah! It's a shark made of literal gold, WTF!?!", 234, 3, "IMAGE")
 ]
 
 var legendary_fish_types = [
 	Fish_type.new("Endagered Golden Lobster", "I just ended a species...HELL YEAH! WITH THIS I'lL BE ABLE TO PAY OFF MY DEBT AND BUY A TEN THOUSAND WISHES ON GENSHIN IMPACT! WOOOOOOOOO!", 1000000, 1000, "IMAGE"),
 ]
-	
+
+
 # Math questions generator
 
 func generate_question(difficulty):

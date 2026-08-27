@@ -10,6 +10,10 @@ var text_tween : Tween
 
 func set_text(text):
 	text_label.text = text
+
+func set_image(image):
+	image_rect.texture = image
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# text_label.set( "visible_characters", 0)

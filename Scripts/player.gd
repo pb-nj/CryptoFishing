@@ -6,9 +6,9 @@ var is_fishing = false
 var is_reeling = false
 var is_reading = false
 
-var catch_chance_level = 6
+var catch_chance_level = 7
 var durability_level = 0
-var bait_level = 7
+var bait_level = 3
 
 var gold = 0
 
@@ -126,7 +126,7 @@ func reel_in()->void:
 		var question_answer = Global.generate_question(difficulty)
 		print(question_answer[0])
 		
-		await get_tree().create_timer(5.0).timeout
+		await get_tree().create_timer(2.0).timeout
 		
 		print(question_answer[1])
 		
@@ -152,7 +152,15 @@ func retrieve(fish = null)->void:
 		if fish.get_size() == "":
 			space = ""
 		
-		var text =  "You caught a " + fish.get_quality() + space + fish.get_size() + " " + fish.get_name()  + "! It's worth $" +str(fish.get_value())+"!\n\n"+fish.get_flavour() 
+		var space2 = " "
+		
+		if fish.get_quality() == "Basic":
+			space2 = ""
+			
+		var colour = Global.quality_colours[fish.get_quality()] 
+		var num_stars = Global.quality_stars[fish.get_quality()] 
+		
+		var text =  "You caught a [color=" + colour + "]" + "★".repeat(num_stars) + space2 + fish.get_quality() +  "[/color] "+ fish.get_size()  + space  + fish.get_name()  + "! It's worth [color=#006400]$" +str(fish.get_value())+"[/color]!\n\n"+fish.get_flavour() 
 		
 		# create scene and set properties
 		var panel = fish_caught_panel.instantiate()
@@ -161,7 +169,8 @@ func retrieve(fish = null)->void:
 		
 		#add to tree
 		get_tree().root.add_child(panel)
-		panel.text_label.set_text(text)
+		panel.set_text(text)
+		panel.set_image(fish.get_image())
 		
 		# display text
 		await panel.display_text()
