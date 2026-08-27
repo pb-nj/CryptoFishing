@@ -1,12 +1,6 @@
-[gd_resource type="StyleBoxFlat" format=3 uid="uid://6y1dyiwmv1mm"]
+[gd_resource type="Theme" format=3 uid="uid://cknjimlbo18ni"]
+
+[ext_resource type="StyleBox" uid="uid://6y1dyiwmv1mm" path="res://styles/beige_panel_theme.tres" id="1_x6oe1"]
 
 [resource]
-content_margin_left = 25.0
-content_margin_top = 35.0
-content_margin_right = 35.0
-content_margin_bottom = 35.0
-bg_color = Color(0.85569245, 0.64627963, 0.40715775, 1)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+PanelContainer/styles/panel = ExtResource("1_x6oe1")

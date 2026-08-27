@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal gold_updated(amount: int)
+
 const speed = 75.0
 var orientation = 0 # 0-3 ["down","up","right","left"]
 var is_fishing = false
@@ -17,6 +19,11 @@ var gold = 0
 @onready var fishing_timer = $FishingTimer
 @onready var tile_marker = $AnimatedSprite2D/tileMarker
 @onready var tileMap = get_parent().find_child("Layer0")
+
+func add_gold(amount: int):
+	
+	gold += amount
+	gold_updated.emit(gold)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -178,6 +185,7 @@ func retrieve(fish = null)->void:
 		# waits for panel to be closed
 		await panel.closed
 		
+		add_gold(fish.get_value())
 		
 	await get_tree().create_timer(0.7).timeout
 	

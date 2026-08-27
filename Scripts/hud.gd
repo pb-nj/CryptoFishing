@@ -1,0 +1,42 @@
+extends CanvasLayer
+
+@onready var money = $HBoxContainer/MoneyContainer/Money
+@onready var added_money = $HBoxContainer/Added_money
+@onready var time_remaining = $PanelContainer/VBoxContainer/timeLeft
+
+var total_money = 0
+var change = 0
+
+func _ready() -> void:
+	money.text = "$0"
+	time_remaining.set("theme_override_colors/font_color", Color("ffffffff"))
+	
+func update_timer(new_time: int):
+	if new_time == 0:
+		time_remaining.set("theme_override_colors/font_color", Color("ff0000"))
+		time_remaining.text = "0:00"
+	else:
+		var minutes = new_time/60
+		var seconds = new_time%60
+		var zero = ""
+		
+		if seconds < 10:
+			zero = "0"
+		
+		time_remaining.text =str(minutes) +":"+ zero+ str(seconds)
+		
+
+func set_gold(amount: int):
+	money.text = "$" + str(amount) 
+	change = amount - total_money
+	total_money = amount 
+	if change >= 0:
+		added_money.text = "+$" + str(change) 
+		added_money.set("theme_override_colors/font_color", Color("006400"))
+	elif change < 0:
+		added_money.text = "-$" + str(abs(change)) 
+		added_money.set("theme_override_colors/font_color", "#ff0000")
+		
+	if $AnimationPlayer.is_playing():
+		$AnimationPlayer.stop()
+	$AnimationPlayer.play("add_money")

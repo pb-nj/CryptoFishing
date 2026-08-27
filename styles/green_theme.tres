@@ -1,11 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://hm8y5wuheu0c"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ayvd"]
-bg_color = Color(0, 0.72, 0.21599998, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="StyleBox" uid="uid://cnkceov0c6um" path="res://styles/green_panel_theme.tres" id="1_sojpi"]
 
 [resource]
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_3ayvd")
+PanelContainer/styles/panel = ExtResource("1_sojpi")

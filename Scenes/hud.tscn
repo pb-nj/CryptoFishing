@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://11biudkax3vg"]
+
+[ext_resource type="StyleBox" uid="uid://d15jkxodryao3" path="res://styles/beige_panel_theme2.tres" id="1_e0onf"]
+[ext_resource type="Script" uid="uid://ccyttfulei2iy" path="res://Scripts/hud.gd" id="1_fccik"]
+[ext_resource type="StyleBox" uid="uid://bje03u2tm6gnf" path="res://styles/beige_panel_themeMoney.tres" id="3_bjfho"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjfho"]
+bg_color = Color(1, 1, 1, 1)
+expand_margin_top = 2.0
+
+[sub_resource type="Animation" id="Animation_bjfho"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/Added_money:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6fbih"]
+resource_name = "add_money"
+length = 2.1333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/Added_money:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.93333334, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t1xeu"]
+_data = {
+&"RESET": SubResource("Animation_bjfho"),
+&"add_money": SubResource("Animation_6fbih")
+}
+
+[node name="HUD" type="CanvasLayer" unique_id=2058729859]
+script = ExtResource("1_fccik")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1973645370]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 25.0
+offset_right = -25.0
+offset_bottom = 104.0
+grow_horizontal = 0
+theme_override_styles/panel = ExtResource("1_e0onf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1500624334]
+layout_mode = 2
+
+[node name="Quota" type="Label" parent="PanelContainer/VBoxContainer" unique_id=533247131]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Time until next Quota"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="PanelContainer/VBoxContainer" unique_id=860219765]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bjfho")
+
+[node name="timeLeft" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1261385843]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "0:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=356223919]
+offset_left = 60.0
+offset_top = 35.0
+offset_right = 170.0
+offset_bottom = 102.0
+
+[node name="MoneyContainer" type="PanelContainer" parent="HBoxContainer" unique_id=193421545]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_bjfho")
+
+[node name="Money" type="Label" parent="HBoxContainer/MoneyContainer" unique_id=1309951809]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "$100"
+
+[node name="Added_money" type="Label" parent="HBoxContainer" unique_id=1740834121]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "+1$"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1014587576]
+libraries/ = SubResource("AnimationLibrary_t1xeu")

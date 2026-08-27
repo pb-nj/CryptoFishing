@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dhl3157ftsvja" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="TileSet" uid="uid://c414vl11ucppx" path="res://Tileset/main_tile_set.tres" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://cw00152e5qcjf" path="res://Scenes/player.tscn" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://11biudkax3vg" path="res://Scenes/hud.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node" unique_id=1802096875]
 script = ExtResource("1_8gbba")
@@ -20,3 +21,10 @@ tile_set = ExtResource("1_jjgbg")
 [node name="Player" parent="." unique_id=873631473 instance=ExtResource("3_jjvhh")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1563360560]
+
+[node name="HUD" parent="." unique_id=2058729859 instance=ExtResource("4_jjvhh")]
+
+[node name="SecondTimer" type="Timer" parent="." unique_id=1226803183]
+
+[connection signal="gold_updated" from="Player" to="." method="_on_player_gold_updated"]
+[connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
