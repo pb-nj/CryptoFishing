@@ -1,8 +1,8 @@
 extends Control
 
-@onready var upgrade_title = $PanelContainer/VBoxContainer/PanelContainer2/Label
-@onready var upgrade_image = $PanelContainer/VBoxContainer/PanelContainer/TextureRect
-@onready var upgrade_cost = $Button
+@onready var upgrade_title = $VBoxContainer2/PanelContainer/VBoxContainer/PanelContainer2/Label
+@onready var upgrade_image = $VBoxContainer2/PanelContainer/VBoxContainer/PanelContainer/TextureRect
+@onready var upgrade_button = $VBoxContainer2/Button
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

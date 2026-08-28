@@ -8,23 +8,33 @@ var current_quota = 0
 var upgrade_costs = [20,50,100,500,1000,2500,5000]
 
 var catch_chance_levels = [
-	4,8,12,16,20,24,28,32
+	5,8,12,17,23,30,32,34,35
+]
+
+var rare_levels = [
+	1,2,4,8,16,32
 ]
 
 var bait_levels = [
-	[100,0,0,0,0,0],
-	[85,15,0,0,0,0],
-	[60,35,5,0,0,0],
-	[30,35,30,5,0,0],
-	[5,10,50,30,5,0],
-	[0,5,10,50,30,5],
-	[0,0,5,25,30,40],
-	[0,0,0,5,30,65],
-	[100000]
+	[100,0,0,0,0,0,0,0],
+	[85,15,0,0,0,0,0,0],
+	[60,35,5,0,0,0,0,0],
+	[30,35,30,5,0,0,0,0],
+	[5,10,50,30,5,0,0,0],
+	[0,5,10,50,30,5,0,0],
+	[0,0,5,25,30,40,0,0],
+	[0,0,0,5,30,65,0,0],
+	[0,0,0,0,15,75,10,0],
+	[0,0,0,0,5,75,20,0],
+	[0,0,0,0,0,60,40,0],
+	[0,0,0,0,0,15,80,5],
+	[0,0,0,0,0,5,85,10],
+	[0,0,0,0,0,0,80,20],
+	
 ]
 
 var strength_levels = [
-	5,10,15,20,25,30,35,40
+	3
 ]
 
 var quotas = [
@@ -40,6 +50,77 @@ var quotas = [
 	[15000, 5],
 	[50000, 10],
 	
+]
+
+class Upgrade:
+	
+	var name: String # ie upgrade bait or chance of rare fish...
+	var upgrade_costs: Array
+	var in_seconds: bool
+	var related_levels: Array
+	var related_level: Array
+	var level_scaling: int
+	var price_scaling: float
+	
+	# if the related upgrade levels is larger than inputted upgrade costs, the upgrade costs is added onto by 
+	# multiplying the last upgrade cost. If it is infinite it adds 1000 items to the related array and to
+	# the costs array to compensate. The in_seconds will display different title for upgrades
+	
+	func _init(upgrade_name: String, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, in_seconds = false, is_infinite: bool = false) -> void:
+		name = upgrade_name
+		upgrade_costs = costs
+		related_levels = levels
+		related_level = level
+		level_scaling = levelscale
+		price_scaling = pricescale
+		in_seconds = in_seconds
+		
+		if is_infinite:
+			_add_levels(related_levels)
+		_add_upgrade_costs()
+	
+	func upgrade():
+		UpgradeManager.player_pays(upgrade_costs[related_level[0]])
+		related_level[0] += 1
+		
+	
+	func get_upgrade_text()->String:
+		if related_level[0]+1 == len(related_levels):
+			return name+ " maxed out"
+		else:
+			if in_seconds:
+				return name + "   " + str(related_levels[related_level[0]]) + "s → " + str(related_levels[related_level[0]+1]) +"s"
+			else:
+				return name + "   " + str(related_level[0]) + " → " + str(related_level[0]+1)
+	
+	func can_upgrade()->bool:
+		return (UpgradeManager.player.gold >= upgrade_costs[related_level[0]])
+	
+	func get_upgrade_cost()->String:
+		if related_level[0]+1 == len(related_levels):
+			return "max"
+		else:
+			return "$" + str(upgrade_costs[related_level[0]])
+	
+	func _add_levels(array: Array):
+		for i in range(1000):
+			if i>=len(array):
+				var previous_value = array[i-1]
+				array.append(level_scaling+previous_value)
+	
+	func _add_upgrade_costs():
+		# for the length of the related levels
+		if len(related_levels) > len(upgrade_costs):
+			for i in range(len(related_levels)):
+				if len(upgrade_costs) <= i:
+					var previous_value = upgrade_costs[i-1]
+					upgrade_costs.append(round(price_scaling*previous_value))
+
+var upgrades = [
+	Upgrade.new("Upgrade Bait", [20,50,100,500,1000,2500,10000], bait_levels, player.bait_level,2.0),
+	Upgrade.new("Increase Strength", [20,50,100,500,1000,2500,10000], strength_levels, player.strength_level,1.5,1,true,true),
+	Upgrade.new("Increase Catch Chance", [50,100,500,1000,5000], catch_chance_levels, player.catch_chance_level,2.0),
+	Upgrade.new("Increase Rare Fish", [250,750,2500,7500,25000], rare_levels, player.rare_level,1.0),
 ]
 
 func player_pays(amount):

@@ -184,7 +184,7 @@ func generate_level_7():
 			question = "cos(" + str(deg)+ ")"
 			answer = cos(deg_to_rad(deg)) 
 	
-	return [question, answer]
+	return [question, int(answer)]
 
 func generate_level_1000():
 	return ["This fish is the last of it's kind. By catching this fish you will render an entire species extinct. The question is 1 + 1. The choice is yours.", 2]

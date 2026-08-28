@@ -8,9 +8,10 @@ var is_fishing = false
 var is_reeling = false
 var is_reading = false
 
-var catch_chance_level = 7
-var strength_level = 0
-var bait_level = 0
+var catch_chance_level = [5]
+var strength_level = [0]
+var bait_level = [13]
+var rare_level = [0]
 
 var gold = 1000
 
@@ -52,7 +53,7 @@ func get_tile_data():
 		return data.get_custom_data("type")
 
 func fish_chance_check():
-	if randi_range(1,100) <= UpgradeManager.catch_chance_levels[catch_chance_level]:
+	if randi_range(1,100) <= UpgradeManager.catch_chance_levels[catch_chance_level[0]]:
 		fishing_timer.stop()
 		reel_in()
 		
@@ -68,9 +69,9 @@ func reel_in()->void:
 	# reeling in begins
 	# generate a fish to reel in based on rod abilities 
 	var type
-	if randi_range(1,1000) == 1:
+	if randi_range(1,1000) <= UpgradeManager.rare_levels[rare_level[0]]:
 		type = Global.ultra_rare_fish_types.pick_random()
-	elif randi_range(1,100) == 1:
+	elif randi_range(1,100) <= UpgradeManager.rare_levels[rare_level[0]]:
 		type = Global.rare_fish_types.pick_random()
 	else:
 		type = Global.ordinary_fish_types.pick_random()
@@ -91,8 +92,8 @@ func reel_in()->void:
 		size = ""
 	
 	# generate rarity
-	var bait_stats = UpgradeManager.bait_levels[bait_level]
-	var compiled_stats = [0,0,0,0,0,0]
+	var bait_stats = UpgradeManager.bait_levels[bait_level[0]]
+	var compiled_stats = [0,0,0,0,0,0,0,0]
 	var rarity: String
 	var rand = randi_range(1,100)
 	
@@ -114,6 +115,11 @@ func reel_in()->void:
 		rarity = "Divine"
 	elif rand <= compiled_stats[5]:
 		rarity = "Sigma"
+	elif rand <= compiled_stats[6]:
+		rarity = "Mythic"
+	elif rand <= compiled_stats[7]:
+		rarity = "Legendary"
+	
 	
 	# the fish is generated
 	fish = Global.Fish.new(type, rarity, size)
@@ -125,7 +131,7 @@ func reel_in()->void:
 	var answer = question_answer[1]
 	var answered_correct = false
 	var user_answer = ""
-	var time_allowed = UpgradeManager.strength_levels[strength_level]
+	var time_allowed = UpgradeManager.strength_levels[strength_level[0]]
 
 	# allow user input for question
 	# create scene and set properties

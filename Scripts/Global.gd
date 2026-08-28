@@ -6,7 +6,9 @@ const quality_modifiers = {
 	"Glittering" : 4,
 	"Glowing" : 13,
 	"Divine" : 50,
-	"Sigma" : 103
+	"Sigma" : 103,
+	"Mythic": 502,
+	"Legendary": 2000
 }
 
 const quality_stars = {
@@ -15,7 +17,9 @@ const quality_stars = {
 	"Glittering" : 2,
 	"Glowing" : 3,
 	"Divine" : 4,
-	"Sigma" : 5
+	"Sigma" : 5,
+	"Mythic": 6,
+	"Legendary": 7
 }
 
 const quality_colours = {
@@ -24,7 +28,9 @@ const quality_colours = {
 	"Glittering" : "#D9DADB",
 	"Glowing" : "#008689",
 	"Divine" : "#FFFF00",
-	"Sigma" : "#bc0c55"
+	"Sigma" : "#bc0c55",
+	"Mythic": "#800080",
+	"Legendary": "#FFFF00"
 }
 
 const quality_difficulties = {
@@ -33,7 +39,9 @@ const quality_difficulties = {
 	"Glittering" : 3,
 	"Glowing" : 4,
 	"Divine" : 5,
-	"Sigma" : 6
+	"Sigma" : 6,
+	"Mythic": 7,
+	"Legendary": 8
 }
 
 const size_modifiers = {
