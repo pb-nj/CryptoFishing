@@ -76,10 +76,11 @@ layout_mode = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1427561236]
 custom_minimum_size = Vector2(50, 350)
-offset_left = 902.0
-offset_top = 177.0
-offset_right = 952.0
-offset_bottom = 477.0
+offset_left = 899.0
+offset_top = 143.77994
+offset_right = 949.0
+offset_bottom = 521.0
 rotation = 6.2831855
 value = 30.0
+fill_mode = 3
 show_percentage = false

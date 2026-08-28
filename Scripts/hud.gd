@@ -16,6 +16,14 @@ func update_timer(new_time: int):
 		time_remaining.set("theme_override_colors/font_color", Color("ff0000"))
 		time_remaining.text = "0:00"
 	else:
+		
+		# adjusting colour
+		if new_time < 60:
+			time_remaining.set("theme_override_colors/font_color", Color("ffff00"))
+		else:
+			time_remaining.set("theme_override_colors/font_color", Color("ffffffff"))
+		
+		# updating time
 		var minutes = new_time/60
 		var seconds = new_time%60
 		var zero = ""

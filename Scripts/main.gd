@@ -2,7 +2,7 @@ extends Node
 
 @onready var second_timer = $SecondTimer
 
-var time_remaining = 60 *10
+var time_remaining = 60 *1
 
 func _ready():
 	$Player.position = $SpawnPoint.position
