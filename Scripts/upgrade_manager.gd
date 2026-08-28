@@ -5,10 +5,15 @@ extends Node
 var time_remaining = 60 *1
 var current_quota = 0
 
+var catch_chance_level = [5]
+var strength_level = [0]
+var bait_level = [0]
+var rare_level = [0]
+
 var upgrade_costs = [20,50,100,500,1000,2500,5000]
 
 var catch_chance_levels = [
-	5,8,12,17,23,30,32,34,35
+	5,8,12,17,23,30,33,36,40
 ]
 
 var rare_levels = [
@@ -66,6 +71,7 @@ class Upgrade:
 	# multiplying the last upgrade cost. If it is infinite it adds 1000 items to the related array and to
 	# the costs array to compensate. The in_seconds will display different title for upgrades
 	
+	# costs have one less item than levels, an issue
 	func _init(upgrade_name: String, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, in_seconds = false, is_infinite: bool = false) -> void:
 		name = upgrade_name
 		upgrade_costs = costs
@@ -80,13 +86,14 @@ class Upgrade:
 		_add_upgrade_costs()
 	
 	func upgrade():
-		UpgradeManager.player_pays(upgrade_costs[related_level[0]])
-		related_level[0] += 1
+		if not len(related_levels) == related_level[0]+1:
+			UpgradeManager.player_pays(upgrade_costs[related_level[0]])
+			related_level[0] += 1
 		
 	
 	func get_upgrade_text()->String:
 		if related_level[0]+1 == len(related_levels):
-			return name+ " maxed out"
+			return "Maxed out"
 		else:
 			if in_seconds:
 				return name + "   " + str(related_levels[related_level[0]]) + "s → " + str(related_levels[related_level[0]+1]) +"s"
@@ -94,7 +101,10 @@ class Upgrade:
 				return name + "   " + str(related_level[0]) + " → " + str(related_level[0]+1)
 	
 	func can_upgrade()->bool:
-		return (UpgradeManager.player.gold >= upgrade_costs[related_level[0]])
+		if not len(related_levels) == related_level[0]+1:
+			return (UpgradeManager.player.gold >= upgrade_costs[related_level[0]])
+		else:
+			return false
 	
 	func get_upgrade_cost()->String:
 		if related_level[0]+1 == len(related_levels):
@@ -103,24 +113,25 @@ class Upgrade:
 			return "$" + str(upgrade_costs[related_level[0]])
 	
 	func _add_levels(array: Array):
-		for i in range(1000):
+		for i in range(100):
 			if i>=len(array):
 				var previous_value = array[i-1]
 				array.append(level_scaling+previous_value)
 	
 	func _add_upgrade_costs():
-		# for the length of the related levels
-		if len(related_levels) > len(upgrade_costs):
-			for i in range(len(related_levels)):
-				if len(upgrade_costs) <= i:
-					var previous_value = upgrade_costs[i-1]
-					upgrade_costs.append(round(price_scaling*previous_value))
+		# for the length of the related levels which is one more than upgrade costs
+		
+		var upgrades_needed = len(related_levels) - len(upgrade_costs) - 1
+		
+		for i in range(upgrades_needed):
+			var previous_value = upgrade_costs[-1]
+			upgrade_costs.append(round(price_scaling*previous_value))
 
 var upgrades = [
-	Upgrade.new("Upgrade Bait", [20,50,100,500,1000,2500,10000], bait_levels, player.bait_level,2.0),
-	Upgrade.new("Increase Strength", [20,50,100,500,1000,2500,10000], strength_levels, player.strength_level,1.5,1,true,true),
-	Upgrade.new("Increase Catch Chance", [50,100,500,1000,5000], catch_chance_levels, player.catch_chance_level,2.0),
-	Upgrade.new("Increase Rare Fish", [250,750,2500,7500,25000], rare_levels, player.rare_level,1.0),
+	Upgrade.new("Upgrade Bait", [20,50,100,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
+	Upgrade.new("Increase Strength", [20,50,100,500,1000,2500,10000], strength_levels, strength_level,1.3,1,true,true),
+	Upgrade.new("Increase Catch Chance", [50,100,500,1000,5000], catch_chance_levels, catch_chance_level,2.0),
+	Upgrade.new("Increase Rare Fish", [250,750,2500,7500,25000], rare_levels, rare_level,1.0),
 ]
 
 func player_pays(amount):
@@ -141,6 +152,7 @@ func get_current_quota() -> int:
 	return quotas[current_quota][0]
 
 func _ready():
+	await get_tree().create_timer(5.0).timeout
 	for i in range(100):
 		if i>=len(quotas):
 			var previous_quota = quotas[i-1]
@@ -149,5 +161,18 @@ func _ready():
 			else:
 				quotas.append([round(1.5*previous_quota[0]),10])
 	#print(quotas)
-	#await get_tree().create_timer(5.0).timeout
+	
 	#player_pays(50)
+	#print(upgrades[3].name)
+	#print(upgrades[3].related_levels)
+	#print(upgrades[3].upgrade_costs)
+	#print(upgrades[3].related_level)
+	#print(upgrades[3].level_scaling)
+	#print(upgrades[3].price_scaling)
+	#print(upgrades[3].in_seconds)
+	#print(upgrades[3].can_upgrade())
+	#print(upgrades[3].get_upgrade_cost())
+	#print(upgrades[3].get_upgrade_text())
+	#upgrades[3].upgrade()
+	
+		
