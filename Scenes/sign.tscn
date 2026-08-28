@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://djy3nary6d55g"]
+
+[ext_resource type="Script" uid="uid://dthl1d5p41vjk" path="res://Scripts/sign.gd" id="1_hqvqy"]
+[ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="1_m6mpx"]
+[ext_resource type="PackedScene" uid="uid://b41wxt8q6wtbi" path="res://Scenes/textbox.tscn" id="2_6c32n"]
+[ext_resource type="Texture2D" uid="uid://d0ut6ln2q36wm" path="res://Game Assets Cryptofishing/Interactables/Sign.png" id="2_hqvqy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6c32n"]
+radius = 39.0
+height = 86.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8ien"]
+size = Vector2(16, 5)
+
+[node name="Sign" type="StaticBody2D" unique_id=1523650271]
+script = ExtResource("1_hqvqy")
+box = ExtResource("2_6c32n")
+
+[node name="InteractionArea" parent="." unique_id=737410389 instance=ExtResource("1_m6mpx")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1442693172]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_6c32n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1179311137]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_v8ien")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711417316]
+texture = ExtResource("2_hqvqy")

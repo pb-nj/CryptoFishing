@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b41wxt8q6wtbi"]
+
+[ext_resource type="Script" uid="uid://dn4sdpvsqtvo3" path="res://Scripts/textbox.gd" id="1_i40gg"]
+[ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_psw4q"]
+
+[node name="Textbox" type="CanvasLayer" unique_id=841303031]
+script = ExtResource("1_i40gg")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=675564918]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -225.0
+offset_right = -100.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_psw4q")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1386823253]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "You caught a...
+
+Flavour text"
+visible_characters = 0
+visible_ratio = 0.0
