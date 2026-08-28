@@ -17,14 +17,28 @@ corner_radius_bottom_left = 50
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oo1xj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i1chb"]
+bg_color = Color(0.7639738, 0.7576821, 0.7757535, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xieha"]
+bg_color = Color(0.1640267, 0.49831772, 0.9999998, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+
+[sub_resource type="Theme" id="Theme_5602g"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_i1chb")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_xieha")
+
 [node name="MathQuestionDisplay" type="CanvasLayer" unique_id=507015958]
 script = ExtResource("1_oo1xj")
 
 [node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1955501326]
 z_index = 1
-offset_left = 888.0
+offset_left = 889.0
 offset_top = 463.0
-offset_right = 961.0
+offset_right = 962.0
 offset_bottom = 538.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_oo1xj")
 
@@ -58,12 +72,17 @@ size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("3_xieha")
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer3" unique_id=1205499747]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="LineEdit" type="LineEdit" parent="PanelContainer/VBoxContainer" unique_id=1321791667]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_oo1xj")
 placeholder_text = "Type your answer here"
 alignment = 1
@@ -77,10 +96,20 @@ layout_mode = 2
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1427561236]
 custom_minimum_size = Vector2(50, 350)
 offset_left = 899.0
-offset_top = 143.77994
+offset_top = 134.4498
 offset_right = 949.0
-offset_bottom = 521.0
+offset_bottom = 484.4498
 rotation = 6.2831855
+theme = SubResource("Theme_5602g")
 value = 30.0
 fill_mode = 3
 show_percentage = false
+
+[node name="TimeRemaining" type="Timer" parent="." unique_id=1478742938]
+one_shot = true
+
+[node name="SecondTimer" type="Timer" parent="." unique_id=322716626]
+
+[connection signal="text_submitted" from="PanelContainer/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="timeout" from="TimeRemaining" to="." method="_on_time_remaining_timeout"]
+[connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
