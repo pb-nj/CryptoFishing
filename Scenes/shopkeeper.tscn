@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bus3m8h41ladh"]
+
+[ext_resource type="Texture2D" uid="uid://uha1dc2pgi5f" path="res://Game Assets Cryptofishing/Interactables/Char4_idle_16px.png" id="1_1e8i3"]
+[ext_resource type="Script" uid="uid://ciyfq7hubg21t" path="res://Scripts/shopkeeper.gd" id="1_7scxg"]
+[ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="2_7scxg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdy00"]
+atlas = ExtResource("1_1e8i3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rla2l"]
+atlas = ExtResource("1_1e8i3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcyy5"]
+atlas = ExtResource("1_1e8i3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vce3n"]
+atlas = ExtResource("1_1e8i3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o43xa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdy00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rla2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcyy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vce3n")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_88pk2"]
+radius = 29.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4vf8j"]
+radius = 7.0
+height = 16.0
+
+[node name="Shopkeeper" type="StaticBody2D" unique_id=653466603]
+script = ExtResource("1_7scxg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1772480245]
+sprite_frames = SubResource("SpriteFrames_o43xa")
+autoplay = "default"
+frame = 3
+frame_progress = 0.19076447
+
+[node name="InteractionArea" parent="." unique_id=737410389 instance=ExtResource("2_7scxg")]
+action_name = "shop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1495034520]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_88pk2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=881657512]
+shape = SubResource("CapsuleShape2D_4vf8j")

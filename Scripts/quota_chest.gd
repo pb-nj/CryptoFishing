@@ -4,17 +4,19 @@ extends StaticBody2D
 @export var text : String
 
 @onready var interaction_area = $InteractionArea
-
+@onready var sprite = $AnimatedSprite2D
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	interaction_area.interact = Callable(self, "_on_interact")
+	sprite.frame = 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_interact():
 	$AnimatedSprite2D.play("default")
+	await sprite.animation_finished
 	var pay_interface = pay_screen.instantiate()
 	get_tree().root.add_child(pay_interface)
 	await pay_interface.closed

@@ -1,6 +1,13 @@
 [gd_resource type="Theme" format=3 uid="uid://hm8y5wuheu0c"]
 
+[ext_resource type="StyleBox" uid="uid://ctjrbffinoyms" path="res://styles/green_button_disabled.tres" id="1_s585g"]
 [ext_resource type="StyleBox" uid="uid://cnkceov0c6um" path="res://styles/green_panel_theme.tres" id="1_sojpi"]
+[ext_resource type="StyleBox" uid="uid://0ipjhk7uf5ch" path="res://styles/green_button_hover.tres" id="2_eod81"]
+[ext_resource type="StyleBox" uid="uid://lx2ca6cvxbns" path="res://styles/green_button_pressed.tres" id="4_8jghk"]
 
 [resource]
+Button/styles/disabled = ExtResource("1_s585g")
+Button/styles/hover = ExtResource("2_eod81")
+Button/styles/normal = ExtResource("1_sojpi")
+Button/styles/pressed = ExtResource("4_8jghk")
 PanelContainer/styles/panel = ExtResource("1_sojpi")

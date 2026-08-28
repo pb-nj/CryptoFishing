@@ -1,10 +1,43 @@
 [gd_scene format=3 uid="uid://chq61ac4pu0jg"]
 
+[ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_vjrp4"]
+[ext_resource type="Script" uid="uid://c4twt8lxm3ine" path="res://Scripts/pay_screen.gd" id="1_y7fck"]
+[ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="2_y7fck"]
+
 [node name="pay_screen" type="CanvasLayer" unique_id=1601333393]
+script = ExtResource("1_y7fck")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=524314432]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.5
+offset_top = -93.5
+offset_right = 360.5
+offset_bottom = 93.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vjrp4")
 
-[node name="Button" type="Button" parent="PanelContainer" unique_id=184271238]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=935343386]
 layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1100612319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PAY NEXT QUOTA:"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer" unique_id=184271238]
+custom_minimum_size = Vector2(450, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_y7fck")
+theme_override_font_sizes/font_size = 24
+disabled = true
+text = "Pay $500"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cbw67gutqoblb"]
+
+[ext_resource type="Script" uid="uid://vysj1cg0gsn2" path="res://Scripts/shop_item.gd" id="1_asrp6"]
+[ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="1_ewy27"]
+[ext_resource type="StyleBox" uid="uid://d15jkxodryao3" path="res://styles/beige_panel_theme2.tres" id="2_idtay"]
+[ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="3_asrp6"]
+[ext_resource type="Texture2D" uid="uid://bc5umlhw4b1of" path="res://Game Assets Cryptofishing/Icons/uparrow.png" id="4_tga60"]
+
+[node name="ShopItem" type="Control" unique_id=1903151878]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 264.0
+offset_bottom = 428.0
+script = ExtResource("1_asrp6")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=366569402]
+custom_minimum_size = Vector2(250, 300)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 300.0
+theme = ExtResource("1_ewy27")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1590027268]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=754446770]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idtay")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer2" unique_id=1123032184]
+layout_mode = 2
+text = "Upgrade Bait    0 → 1"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=392281529]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1884037705]
+layout_mode = 2
+texture = ExtResource("4_tga60")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=343621176]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="." unique_id=1132621197]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 276.0
+offset_right = 222.0
+offset_bottom = 316.0
+theme = ExtResource("3_asrp6")
+text = "PAY 100$"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b70hsyy3tcl5i"
-path="res://.godot/imported/baits_16x16.png-8f5493bedc889c1fe36bec01f2a9b429.ctex"
+uid="uid://bc5umlhw4b1of"
+path="res://.godot/imported/uparrow.png-120dd3b3f5f8445a5b6fac05681c1783.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Icons/baits_16x16.png"
-dest_files=["res://.godot/imported/baits_16x16.png-8f5493bedc889c1fe36bec01f2a9b429.ctex"]
+source_file="res://Game Assets Cryptofishing/Icons/uparrow.png"
+dest_files=["res://.godot/imported/uparrow.png-120dd3b3f5f8445a5b6fac05681c1783.ctex"]
 
 [params]
 

@@ -12,7 +12,7 @@ var catch_chance_level = 7
 var strength_level = 0
 var bait_level = 0
 
-var gold = 0
+var gold = 1000
 
 @export var fish_caught_panel: PackedScene
 @export var question_display: PackedScene

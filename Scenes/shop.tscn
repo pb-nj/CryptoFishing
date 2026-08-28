@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://tekips3hcavk"]
+
+[ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_2shtd"]
+[ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="2_io27d"]
+
+[node name="Shop" type="CanvasLayer" unique_id=1341785830]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1305963168]
+custom_minimum_size = Vector2(900, 550)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -58.5
+offset_right = 82.0
+offset_bottom = 58.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_2shtd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1198201900]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=1206761053]
+layout_mode = 2
+theme = ExtResource("2_io27d")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1624152374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "UPGRADES"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=942794231]
+layout_mode = 2
+size_flags_vertical = 3

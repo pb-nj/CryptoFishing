@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ap2m0ch0qvp"
-path="res://.godot/imported/fishing_rod_16x16.png-76cdf602ffc56f18fa5a2eb39f299e49.ctex"
+uid="uid://cwt422icgl3e8"
+path="res://.godot/imported/bait.png-db7c1e5d103df5dc431114c4fe4f7c9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/Icons/fishing_rod_16x16.png"
-dest_files=["res://.godot/imported/fishing_rod_16x16.png-76cdf602ffc56f18fa5a2eb39f299e49.ctex"]
+source_file="res://Game Assets Cryptofishing/Icons/bait.png"
+dest_files=["res://.godot/imported/bait.png-db7c1e5d103df5dc431114c4fe4f7c9d.ctex"]
 
 [params]
 
