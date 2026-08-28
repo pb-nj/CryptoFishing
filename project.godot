@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Global="*uid://d22ofr15hh8sx"
 InteractionManager="*uid://0h605d0opobb"
 QuestionManager="*uid://cbvq7ye5kxpj6"
+UpgradeManager="*uid://bbhyiiegvu5yw"
 
 [display]
 

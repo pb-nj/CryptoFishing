@@ -8,13 +8,14 @@ var is_fishing = false
 var is_reeling = false
 var is_reading = false
 
-var catch_chance_level = 7
-var durability_level = 0
-var bait_level = 3
+var catch_chance_level = 0
+var strength_level = 0
+var bait_level = 0
 
 var gold = 0
 
 @export var fish_caught_panel: PackedScene
+@export var question_display: PackedScene
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var fishing_timer = $FishingTimer
 @onready var tile_marker = $AnimatedSprite2D/tileMarker
@@ -51,7 +52,7 @@ func get_tile_data():
 		return data.get_custom_data("type")
 
 func fish_chance_check():
-	if randi_range(1,100) <= Global.catch_chance_levels[catch_chance_level]:
+	if randi_range(1,100) <= UpgradeManager.catch_chance_levels[catch_chance_level]:
 		fishing_timer.stop()
 		reel_in()
 		
@@ -61,90 +62,93 @@ func reel_in()->void:
 	is_reeling = true
 	animated_sprite_2d.animation = ["pulling down", "pulling up", "pulling right", "pulling left"][orientation]
 	animated_sprite_2d.play()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(2.0).timeout
 	
-	var answer = ""
 	var fish 
 	# reeling in begins
+	# generate a fish to reel in based on rod abilities 
+	var type
+	if randi_range(1,1000) == 1:
+		type = Global.ultra_rare_fish_types.pick_random()
+	elif randi_range(1,100) == 1:
+		type = Global.rare_fish_types.pick_random()
+	else:
+		type = Global.ordinary_fish_types.pick_random()
 	
-	# create timer that ticks down on screen whilst you reel
+	var size: String 
+	var random = randi_range(1,100)
 	
-	# while timer is still ticking and you haven't answered the question...do the following
-	if answer == "":
-		# generate a fish to reel in based on rod abilities 
-		if Global.bait_levels[bait_level] == [100000]:
-			fish = Global.Fish.new(Global.legendary_fish_types.pick_random(),"Basic","")
+	# generate size
+	if random <= 1:
+		size = "Infinitesimally Small"
+	elif random <= 2:
+		size = "Colossal"
+	elif random <= 7:
+		size = "Little"
+	elif random <= 12:
+		size = "Big"
+	else:
+		size = ""
+	
+	# generate rarity
+	var bait_stats = UpgradeManager.bait_levels[bait_level]
+	var compiled_stats = [0,0,0,0,0,0]
+	var rarity: String
+	var rand = randi_range(1,100)
+	
+	for i in range(len(bait_stats)):
+		if i != 0:
+			compiled_stats[i] = bait_stats[i] + compiled_stats[i-1] 
 		else:
-			
-			var type
-			if randi_range(1,1000) == 1:
-				type = Global.ultra_rare_fish_types.pick_random()
-			elif randi_range(1,100) == 1:
-				type = Global.rare_fish_types.pick_random()
-			else:
-				type = Global.ordinary_fish_types.pick_random()
-			
-			var size: String 
-			var random = randi_range(1,100)
-			
-			# generate size
-			if random <= 1:
-				size = "Infinitesimally Small"
-			elif random <= 2:
-				size = "Colossal"
-			elif random <= 7:
-				size = "Little"
-			elif random <= 12:
-				size = "Big"
-			else:
-				size = ""
-			
-			# generate rarity
-			var bait_stats = Global.bait_levels[bait_level]
-			var compiled_stats = [0,0,0,0,0,0]
-			var rarity: String
-			var rand = randi_range(1,100)
-			
-			for i in range(len(bait_stats)):
-				if i != 0:
-					compiled_stats[i] = bait_stats[i] + compiled_stats[i-1] 
-				else:
-					compiled_stats[i] = bait_stats[i]
-			
-			if rand <= compiled_stats[0]:
-				rarity = "Basic"
-			elif rand <= compiled_stats[1]:
-				rarity = "Shimmering"
-			elif rand <= compiled_stats[2]:
-				rarity = "Glittering"
-			elif rand <= compiled_stats[3]:
-				rarity = "Glowing"
-			elif rand <= compiled_stats[4]:
-				rarity = "Divine"
-			elif rand <= compiled_stats[5]:
-				rarity = "Sigma"
-			
-			# the fish is generated
-			fish = Global.Fish.new(type, rarity, size)
+			compiled_stats[i] = bait_stats[i]
+	
+	if rand <= compiled_stats[0]:
+		rarity = "Basic"
+	elif rand <= compiled_stats[1]:
+		rarity = "Shimmering"
+	elif rand <= compiled_stats[2]:
+		rarity = "Glittering"
+	elif rand <= compiled_stats[3]:
+		rarity = "Glowing"
+	elif rand <= compiled_stats[4]:
+		rarity = "Divine"
+	elif rand <= compiled_stats[5]:
+		rarity = "Sigma"
+	
+	# the fish is generated
+	fish = Global.Fish.new(type, rarity, size)
+		
+	# based on fish difficulty display math question
+	var difficulty = fish.get_difficulty()
+	var question_answer = QuestionManager.generate_question(difficulty)
+	var question = question_answer[0]
+	var answer = question_answer[1]
+	var answered_correct = false
+	var user_answer = ""
+	var time_allowed = UpgradeManager.strength_levels[strength_level]
 
-			
-		# based on fish difficulty display math question
-		var difficulty = fish.get_difficulty()
-		var question_answer = Global.generate_question(difficulty)
-		print(question_answer[0])
-		
-		await get_tree().create_timer(2.0).timeout
-		
-		print(question_answer[1])
-		
-		# allow user input for question
+	# allow user input for question
+	# create scene and set properties
+	var question_screen = question_display.instantiate()
+
+	#add to tree
+	get_tree().root.add_child(question_screen)
 	
+	# display text
+	question_screen.display_question(question, time_allowed)
+	
+	# waits for panel to be closed
+	user_answer = await question_screen.answered
+
 	# is answer equal to string version of answer??
-	
+	answered_correct = str(answer) == user_answer
+		
 	# if you got the question add money equal to the fish to your account and display fish on screen
 	
-	
-	retrieve(fish)
+	if answered_correct:
+		retrieve(fish)
+	else:
+		retrieve()
 	
 func retrieve(fish = null)->void:
 	
@@ -180,7 +184,7 @@ func retrieve(fish = null)->void:
 		panel.set_image(fish.get_image())
 		
 		# display text
-		await panel.display_text()
+		panel.display_text()
 		
 		# waits for panel to be closed
 		await panel.closed
