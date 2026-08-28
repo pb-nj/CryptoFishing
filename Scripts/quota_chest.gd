@@ -1,0 +1,22 @@
+extends StaticBody2D
+
+@export var pay_screen: PackedScene
+@export var text : String
+
+@onready var interaction_area = $InteractionArea
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	interaction_area.interact = Callable(self, "_on_interact")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _on_interact():
+	$AnimatedSprite2D.play("default")
+	var pay_interface = pay_screen.instantiate()
+	get_tree().root.add_child(pay_interface)
+	await pay_interface.closed
+	$AnimatedSprite2D.play_backwards("default")
+	await get_tree().create_timer(0.1).timeout

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b41wxt8q6wtbi"]
 
 [ext_resource type="Script" uid="uid://dn4sdpvsqtvo3" path="res://Scripts/textbox.gd" id="1_i40gg"]
-[ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_psw4q"]
+[ext_resource type="StyleBox" uid="uid://bphom6r1gt2l7" path="res://styles/beige_panel_theme_textbox.tres" id="2_i40gg"]
 
 [node name="Textbox" type="CanvasLayer" unique_id=841303031]
 script = ExtResource("1_i40gg")
@@ -17,7 +17,7 @@ offset_right = -100.0
 offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("1_psw4q")
+theme_override_styles/panel = ExtResource("2_i40gg")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1386823253]
 layout_mode = 2

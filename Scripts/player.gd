@@ -8,7 +8,7 @@ var is_fishing = false
 var is_reeling = false
 var is_reading = false
 
-var catch_chance_level = 0
+var catch_chance_level = 7
 var strength_level = 0
 var bait_level = 0
 
@@ -257,6 +257,8 @@ func _physics_process(delta: float) -> void:
 	if is_fishing:
 		_fishing_state()
 	
-	if not is_fishing and InteractionManager.can_interact and not is_reeling:
+	elif InteractionManager.can_interact:
 		_move_state(delta)
+	else:
+		animated_sprite_2d.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
 		

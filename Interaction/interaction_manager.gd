@@ -20,9 +20,9 @@ func _process(delta):
 	if active_areas.size() > 0 && can_interact:
 		active_areas.sort_custom(_sort_by_distance_to_player)
 		label.text = base_text + active_areas[0].action_name
-		label.global_position = active_areas[0].global_position
-		label.global_position.y -= 36
-		label.global_position.x -= label.size.x/2
+		label.global_position = round(active_areas[0].global_position)
+		label.global_position.y -= 32
+		label.global_position.x -= round(label.size.x/2)
 		label.show()
 	else:
 		label.hide()

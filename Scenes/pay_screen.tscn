@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://chq61ac4pu0jg"]
+
+[node name="pay_screen" type="CanvasLayer" unique_id=1601333393]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=524314432]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="PanelContainer" unique_id=184271238]
+layout_mode = 2

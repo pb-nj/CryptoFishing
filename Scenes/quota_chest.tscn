@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cpb2da1b3udh4"]
+
+[ext_resource type="Script" uid="uid://tlfxlsml6u3s" path="res://Scripts/quota_chest.gd" id="1_lnqgt"]
+[ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="2_d1uik"]
+[ext_resource type="Texture2D" uid="uid://b40ta4cccc4sf" path="res://Game Assets Cryptofishing/Interactables/Chest.png" id="3_yjdb2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6yldu"]
+size = Vector2(13, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cpxov"]
+radius = 16.03122
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttgol"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8wji"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwh3p"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjx4g"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdy06"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qi4q"]
+atlas = ExtResource("3_yjdb2")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wu4f8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttgol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8wji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwh3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjx4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdy06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qi4q")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="QuotaChest" type="StaticBody2D" unique_id=1393385685]
+script = ExtResource("1_lnqgt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1213178133]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_6yldu")
+
+[node name="InteractionArea" parent="." unique_id=737410389 instance=ExtResource("2_d1uik")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=723550497]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_cpxov")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1995306213]
+sprite_frames = SubResource("SpriteFrames_wu4f8")
+frame = 5
+frame_progress = 1.0
