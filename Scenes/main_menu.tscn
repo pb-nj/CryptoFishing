@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cystqxx5x78c1"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1314988250]
+
+[node name="Title" type="Label" parent="." unique_id=655321629]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Container" type="Container" parent="." unique_id=2044826198]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Container" unique_id=1583810602]
+layout_mode = 2
+expand_mode = 2
+stretch_mode = 4
+
+[node name="NewGame" type="Button" parent="." unique_id=389136120]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Stats" type="PanelContainer" parent="." unique_id=515875857]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats" unique_id=653759529]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Stats/VBoxContainer" unique_id=952042283]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Stats/VBoxContainer/PanelContainer" unique_id=1962535093]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="Stats/VBoxContainer" unique_id=1438882436]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats/VBoxContainer/PanelContainer2" unique_id=683410284]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=281652543]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=851880787]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer/PanelContainer" unique_id=565350876]
+layout_mode = 2

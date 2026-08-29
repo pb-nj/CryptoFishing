@@ -3,10 +3,10 @@ extends Node
 @onready var second_timer = $SecondTimer
 
 func _ready():
-	$Player.position = $SpawnPoint.position
-	second_timer.start()
-	$HUD.update_timer(UpgradeManager.time_remaining)
 	
+	
+	new_game()
+	game_over()
 
 
 func _on_player_gold_updated(amount: int) -> void:
@@ -22,6 +22,43 @@ func _on_second_timer_timeout() -> void:
 	else:
 		second_timer.stop()
 
+func new_game():
+	# enable everything
+	InteractionManager.can_interact = true
+	
+	Global.score = 0
+	$Player.gold = 0
+	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
+	UpgradeManager.catch_chance_level[0] = 0
+	UpgradeManager.strength_level[0] = 0
+	UpgradeManager.bait_level[0] = 0
+	UpgradeManager.rare_level[0] = 0
+	
+	$Player.position = $SpawnPoint.position
+	second_timer.start()
+	$HUD.update_timer(UpgradeManager.time_remaining)
+
+func you_win():
+	'''for when the player reaches the quota of $50 000'''
+	InteractionManager.can_interact = false
+	pause_timer()
+	
+	update_new_highscore()
+	# allow option to continue
+	# show score
+	# show most valuable fish caught this round
+	Global.round_fanciest_fish
+
+func game_over():
+	update_new_highscore()
+	
+	# disable player
+	InteractionManager.can_interact = false
+
+func update_new_highscore():
+	if Global.score > Global.high_score:
+		Global.high_score = Global.score
+		#save to json
 func pause_timer():
 	second_timer.paused = true
 func unpause_timer():

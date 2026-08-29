@@ -2,10 +2,10 @@ extends Node
 
 @onready var player = get_tree().get_first_node_in_group("player")
 
-var time_remaining = 60 *1
+var time_remaining = 0
 var current_quota = 0
 
-var catch_chance_level = [5]
+var catch_chance_level = [0]
 var strength_level = [0]
 var bait_level = [0]
 var rare_level = [0]

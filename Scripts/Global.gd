@@ -1,5 +1,11 @@
 extends Node
 
+var score = 0
+var high_score = 0
+var nothing_type = Fish_type.new("Nothing", "", 0, 0, preload("uid://2g7yij54c22v"))
+var fanciest_fish = Fish.new(nothing_type, "Basic", "")
+var round_fanciest_fish = Fish.new(nothing_type, "Basic", "")
+
 const quality_modifiers = {
 	"Basic" : 1,
 	"Shimmering" : 2,

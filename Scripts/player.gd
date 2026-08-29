@@ -10,7 +10,7 @@ var is_reading = false
 
 
 
-var gold = 1000000
+var gold = 0
 
 @export var fish_caught_panel: PackedScene
 @export var question_display: PackedScene
@@ -20,9 +20,12 @@ var gold = 1000000
 @onready var tileMap = get_parent().find_child("Layer0")
 
 func add_gold(amount: int):
-	
+	if amount>0:
+		Global.score+=amount
+		
 	gold += amount
 	gold_updated.emit(gold)
+	#print(Global.score)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -193,6 +196,12 @@ func retrieve(fish = null)->void:
 		await panel.closed
 		
 		add_gold(fish.get_value())
+		
+		if fish.get_value()>Global.fanciest_fish.get_value():
+			Global.fanciest_fish = fish
+			# save to json
+		if fish.get_value() > Global.round_fanciest_fish.get_value():
+			Global.round_fanciest_fish = fish
 		
 	await get_tree().create_timer(0.7).timeout
 	

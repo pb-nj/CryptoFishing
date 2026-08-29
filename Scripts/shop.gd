@@ -10,7 +10,7 @@ func _ready():
 		horozontal_container.add_child(new_item)
 		new_item.set_linked_upgrade(upgrade)
 		new_item.ready_up()
-		print_tree_pretty()
+		#print_tree_pretty()
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") or event.is_action_pressed("escape")  :

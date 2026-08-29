@@ -8,20 +8,18 @@
 [ext_resource type="StyleBox" uid="uid://5mrth1v5twsw" path="res://styles/beige_panel_theme_item.tres" id="4_xscri"]
 
 [node name="ShopItem" type="Control" unique_id=1903151878]
-custom_minimum_size = Vector2(200, 350)
+custom_minimum_size = Vector2(230, 350)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 264.0
-offset_bottom = 403.0
+offset_right = 230.0
+offset_bottom = 350.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_asrp6")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=475857334]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 240.0
+layout_mode = 1
+offset_right = 230.0
 offset_bottom = 343.0
 theme_override_constants/separation = -20
 
