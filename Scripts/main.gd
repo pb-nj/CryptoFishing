@@ -6,7 +6,6 @@ func _ready():
 	
 	
 	new_game()
-	game_over()
 
 
 func _on_player_gold_updated(amount: int) -> void:
@@ -27,7 +26,7 @@ func new_game():
 	InteractionManager.can_interact = true
 	
 	Global.score = 0
-	$Player.gold = 0
+	$Player.gold = 100000
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
 	UpgradeManager.catch_chance_level[0] = 0
 	UpgradeManager.strength_level[0] = 0

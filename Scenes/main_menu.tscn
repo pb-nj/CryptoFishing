@@ -1,51 +1,125 @@
 [gd_scene format=3 uid="uid://cystqxx5x78c1"]
 
+[ext_resource type="Texture2D" uid="uid://f2y2jyyq3cvc" path="res://Game Assets Cryptofishing/UI/Screenshot 2026-08-28 212658.png" id="1_48xlc"]
+[ext_resource type="StyleBox" uid="uid://g4fdnll2ql2b" path="res://styles/beige_panel_main_menu.tres" id="2_n45e2"]
+[ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_panel_theme.tres" id="3_opfnp"]
+[ext_resource type="StyleBox" uid="uid://5mrth1v5twsw" path="res://styles/beige_panel_theme_item.tres" id="4_cp0ys"]
+[ext_resource type="StyleBox" uid="uid://dal735qu4mnmb" path="res://styles/light_beige_panel_compress.tres" id="4_opfnp"]
+[ext_resource type="Texture2D" uid="uid://2g7yij54c22v" path="res://Game Assets Cryptofishing/UI/iconCross_beige.png" id="5_yhxw7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+bg_color = Color(1, 1, 1, 1)
+expand_margin_top = 3.0
+
 [node name="MainMenu" type="CanvasLayer" unique_id=1314988250]
 
 [node name="Title" type="Label" parent="." unique_id=655321629]
-offset_right = 40.0
-offset_bottom = 23.0
+z_index = 10
+anchors_preset = -1
+offset_left = 48.0
+offset_top = 198.0
+offset_right = 546.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 64
+text = "CRYPTOFISHING"
 
-[node name="Container" type="Container" parent="." unique_id=2044826198]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1816866553]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -6.0
+offset_right = 111.0
+offset_bottom = 184.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="Container" unique_id=1583810602]
+[node name="Background" type="TextureRect" parent="PanelContainer" unique_id=1583810602]
 layout_mode = 2
+texture = ExtResource("1_48xlc")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="NewGame" type="Button" parent="." unique_id=389136120]
-offset_right = 8.0
-offset_bottom = 8.0
-
 [node name="Stats" type="PanelContainer" parent="." unique_id=515875857]
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(350, 510)
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -409.0
+offset_top = -265.0
+offset_right = -59.0
+offset_bottom = 245.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_n45e2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Stats" unique_id=653759529]
 layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="Stats/VBoxContainer" unique_id=952042283]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_opfnp")
 
 [node name="Label" type="Label" parent="Stats/VBoxContainer/PanelContainer" unique_id=1962535093]
 layout_mode = 2
+text = "HIGH SCORE: "
 
 [node name="PanelContainer2" type="PanelContainer" parent="Stats/VBoxContainer" unique_id=1438882436]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("3_opfnp")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Stats/VBoxContainer/PanelContainer2" unique_id=683410284]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=806377731]
+layout_mode = 2
+text = "FANCIEST FISH EVER CAUGHT"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=281957224]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_opfnp")
+
 [node name="RichTextLabel" type="RichTextLabel" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=281652543]
 layout_mode = 2
+size_flags_vertical = 3
+text = "TYPE:
+QUALITY:
+SIZE:
+RARITY: 
+VALUE:"
 
-[node name="PanelContainer" type="PanelContainer" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=851880787]
+[node name="PanelContainer2" type="PanelContainer" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=1735621883]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("4_opfnp")
 
-[node name="TextureRect" type="TextureRect" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer/PanelContainer" unique_id=565350876]
+[node name="PanelContainer" type="PanelContainer" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer/PanelContainer2" unique_id=851880787]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("4_cp0ys")
+
+[node name="TextureRect" type="TextureRect" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer/PanelContainer2/PanelContainer" unique_id=565350876]
+layout_mode = 2
+texture = ExtResource("5_yhxw7")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1529000557]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = 63.0
+offset_right = 268.0
+offset_bottom = 138.0
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="NewGame" type="Button" parent="PanelContainer2" unique_id=389136120]
+z_index = 5
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "NEW GAME"

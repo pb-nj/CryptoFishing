@@ -175,9 +175,10 @@ func retrieve(fish = null)->void:
 			space2 = ""
 			
 		var colour = Global.quality_colours[fish.get_quality()] 
+		var name_colour = Global.rarity_colours[fish.get_rarity()]
 		var num_stars = Global.quality_stars[fish.get_quality()] 
 		
-		var text =  "You caught a [color=" + colour + "]" + "★".repeat(num_stars) + space2 + fish.get_quality() +  "[/color] "+ fish.get_size()  + space  + fish.get_name()  + "! It's worth [color=#006400]$" +str(fish.get_value())+"[/color]!\n\n"+fish.get_flavour() 
+		var text =  "You caught a [color=" + colour + "]" + "★".repeat(num_stars) + space2 + fish.get_quality() +  "[/color] "+ fish.get_size()  + space  + "[color=" + str(name_colour) + "]"+ fish.get_name()  + "[/color]! It's worth [color=#006400]$" +str(fish.get_value())+"[/color]!\n\n"+fish.get_flavour() 
 		
 		# create scene and set properties
 		var panel = fish_caught_panel.instantiate()

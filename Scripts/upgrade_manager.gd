@@ -17,7 +17,7 @@ var catch_chance_levels = [
 ]
 
 var rare_levels = [
-	1,2,4,8,16,32
+	1,2,4,8,16,32,40
 ]
 
 var bait_levels = [
@@ -73,14 +73,14 @@ class Upgrade:
 	# the costs array to compensate. The in_seconds will display different title for upgrades
 	
 	# costs have one less item than levels, an issue
-	func _init(upgrade_name: String, upgrade_image, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, in_seconds = false, is_infinite: bool = false) -> void:
+	func _init(upgrade_name: String, upgrade_image, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, is_in_seconds = false, is_infinite: bool = false) -> void:
 		name = upgrade_name
 		upgrade_costs = costs
 		related_levels = levels
 		related_level = level
 		level_scaling = levelscale
 		price_scaling = pricescale
-		in_seconds = in_seconds
+		in_seconds = is_in_seconds
 		image = upgrade_image
 		
 		if is_infinite:
@@ -97,7 +97,7 @@ class Upgrade:
 	
 	func get_upgrade_text()->String:
 		if related_level[0]+1 == len(related_levels):
-			return "Maxed out"
+			return name + "   "+str(related_level[0])
 		else:
 			if in_seconds:
 				return name + "   " + str(related_levels[related_level[0]]) + "s → " + str(related_levels[related_level[0]+1]) +"s"
@@ -135,7 +135,7 @@ var upgrades = [
 	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,100,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
 	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,100,500,1000,2500,10000], strength_levels, strength_level,1.3,1,true,true),
 	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [50,100,500,1000,5000], catch_chance_levels, catch_chance_level,2.0),
-	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,750,2500,7500,25000], rare_levels, rare_level,1.0),
+	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,750,2500,7500,25000,50000], rare_levels, rare_level,1.0),
 ]
 
 func player_pays(amount):
