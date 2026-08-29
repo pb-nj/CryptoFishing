@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://11biudkax3vg" path="res://Scenes/hud.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://djy3nary6d55g" path="res://Scenes/sign.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cpb2da1b3udh4" path="res://Scenes/quota_chest.tscn" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bus3m8h41ladh" path="res://Scenes/shopkeeper.tscn" id="7_6bp64"]
 
 [node name="Main" type="Node" unique_id=1802096875]
 script = ExtResource("1_8gbba")
@@ -34,6 +35,9 @@ text = "Welcowme to CryptoIsland!"
 
 [node name="QuotaChest" parent="." unique_id=1393385685 instance=ExtResource("6_21xkr")]
 position = Vector2(-74, -36)
+
+[node name="Shopkeeper" parent="." unique_id=653466603 instance=ExtResource("7_6bp64")]
+position = Vector2(81, 16)
 
 [connection signal="gold_updated" from="Player" to="." method="_on_player_gold_updated"]
 [connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]

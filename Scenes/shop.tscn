@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://tekips3hcavk"]
 
 [ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_2shtd"]
+[ext_resource type="Script" uid="uid://dkb35pr2f4hdw" path="res://Scripts/shop.gd" id="1_io27d"]
+[ext_resource type="PackedScene" uid="uid://cbw67gutqoblb" path="res://Scenes/shop_item.tscn" id="2_fdj0q"]
 [ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="2_io27d"]
 
 [node name="Shop" type="CanvasLayer" unique_id=1341785830]
+script = ExtResource("1_io27d")
+shop_item = ExtResource("2_fdj0q")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1305963168]
 custom_minimum_size = Vector2(1000, 550)
@@ -37,3 +41,5 @@ horizontal_alignment = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=942794231]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 5
+alignment = 1

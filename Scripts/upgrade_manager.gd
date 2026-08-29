@@ -66,13 +66,14 @@ class Upgrade:
 	var related_level: Array
 	var level_scaling: int
 	var price_scaling: float
+	var image
 	
 	# if the related upgrade levels is larger than inputted upgrade costs, the upgrade costs is added onto by 
 	# multiplying the last upgrade cost. If it is infinite it adds 1000 items to the related array and to
 	# the costs array to compensate. The in_seconds will display different title for upgrades
 	
 	# costs have one less item than levels, an issue
-	func _init(upgrade_name: String, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, in_seconds = false, is_infinite: bool = false) -> void:
+	func _init(upgrade_name: String, upgrade_image, costs: Array, levels: Array, level: Array, pricescale: float, levelscale:int = 0, in_seconds = false, is_infinite: bool = false) -> void:
 		name = upgrade_name
 		upgrade_costs = costs
 		related_levels = levels
@@ -80,6 +81,7 @@ class Upgrade:
 		level_scaling = levelscale
 		price_scaling = pricescale
 		in_seconds = in_seconds
+		image = upgrade_image
 		
 		if is_infinite:
 			_add_levels(related_levels)
@@ -89,7 +91,9 @@ class Upgrade:
 		if not len(related_levels) == related_level[0]+1:
 			UpgradeManager.player_pays(upgrade_costs[related_level[0]])
 			related_level[0] += 1
-		
+	
+	func get_image():
+		return image
 	
 	func get_upgrade_text()->String:
 		if related_level[0]+1 == len(related_levels):
@@ -110,7 +114,7 @@ class Upgrade:
 		if related_level[0]+1 == len(related_levels):
 			return "max"
 		else:
-			return "$" + str(upgrade_costs[related_level[0]])
+			return "$" + str(int(upgrade_costs[related_level[0]]))
 	
 	func _add_levels(array: Array):
 		for i in range(100):
@@ -128,10 +132,10 @@ class Upgrade:
 			upgrade_costs.append(round(price_scaling*previous_value))
 
 var upgrades = [
-	Upgrade.new("Upgrade Bait", [20,50,100,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
-	Upgrade.new("Increase Strength", [20,50,100,500,1000,2500,10000], strength_levels, strength_level,1.3,1,true,true),
-	Upgrade.new("Increase Catch Chance", [50,100,500,1000,5000], catch_chance_levels, catch_chance_level,2.0),
-	Upgrade.new("Increase Rare Fish", [250,750,2500,7500,25000], rare_levels, rare_level,1.0),
+	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,100,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
+	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,100,500,1000,2500,10000], strength_levels, strength_level,1.3,1,true,true),
+	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [50,100,500,1000,5000], catch_chance_levels, catch_chance_level,2.0),
+	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,750,2500,7500,25000], rare_levels, rare_level,1.0),
 ]
 
 func player_pays(amount):

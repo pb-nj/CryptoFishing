@@ -11,8 +11,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_interact():
-	var textbox = shop.instantiate()
-	get_tree().root.add_child(textbox)
+	var shopscreen = shop.instantiate()
+	get_tree().root.add_child(shopscreen)
 	
-	await shop.closed
+	await shopscreen.closed
 	await get_tree().create_timer(0.1).timeout

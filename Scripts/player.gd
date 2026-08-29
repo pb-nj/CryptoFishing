@@ -10,7 +10,7 @@ var is_reading = false
 
 
 
-var gold = 0
+var gold = 1000000
 
 @export var fish_caught_panel: PackedScene
 @export var question_display: PackedScene

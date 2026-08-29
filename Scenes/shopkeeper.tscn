@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://uha1dc2pgi5f" path="res://Game Assets Cryptofishing/Interactables/Char4_idle_16px.png" id="1_1e8i3"]
 [ext_resource type="Script" uid="uid://ciyfq7hubg21t" path="res://Scripts/shopkeeper.gd" id="1_7scxg"]
 [ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="2_7scxg"]
+[ext_resource type="PackedScene" uid="uid://tekips3hcavk" path="res://Scenes/shop.tscn" id="2_fdy00"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fdy00"]
 atlas = ExtResource("1_1e8i3")
@@ -49,6 +50,7 @@ height = 16.0
 
 [node name="Shopkeeper" type="StaticBody2D" unique_id=653466603]
 script = ExtResource("1_7scxg")
+shop = ExtResource("2_fdy00")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1772480245]
 sprite_frames = SubResource("SpriteFrames_o43xa")

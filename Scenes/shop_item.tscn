@@ -5,13 +5,16 @@
 [ext_resource type="StyleBox" uid="uid://d15jkxodryao3" path="res://styles/beige_panel_theme2.tres" id="2_idtay"]
 [ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="3_asrp6"]
 [ext_resource type="Texture2D" uid="uid://bc5umlhw4b1of" path="res://Game Assets Cryptofishing/Icons/uparrow.png" id="4_tga60"]
-[ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="4_xscri"]
+[ext_resource type="StyleBox" uid="uid://5mrth1v5twsw" path="res://styles/beige_panel_theme_item.tres" id="4_xscri"]
 
 [node name="ShopItem" type="Control" unique_id=1903151878]
+custom_minimum_size = Vector2(200, 350)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 264.0
-offset_bottom = 428.0
+offset_bottom = 403.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_asrp6")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=475857334]
@@ -23,7 +26,7 @@ offset_bottom = 343.0
 theme_override_constants/separation = -20
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer2" unique_id=366569402]
-custom_minimum_size = Vector2(250, 300)
+custom_minimum_size = Vector2(200, 300)
 layout_mode = 2
 theme = ExtResource("1_ewy27")
 
@@ -42,7 +45,7 @@ horizontal_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer2/PanelContainer/VBoxContainer" unique_id=392281529]
 layout_mode = 2
-theme = ExtResource("4_xscri")
+theme_override_styles/panel = ExtResource("4_xscri")
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer2/PanelContainer/VBoxContainer/PanelContainer" unique_id=1884037705]
 layout_mode = 2
@@ -59,4 +62,7 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("3_asrp6")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "PAY 100$"
+
+[connection signal="pressed" from="VBoxContainer2/Button" to="." method="_on_button_pressed"]
