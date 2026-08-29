@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cystqxx5x78c1"]
 
 [ext_resource type="Texture2D" uid="uid://f2y2jyyq3cvc" path="res://Game Assets Cryptofishing/UI/Screenshot 2026-08-28 212658.png" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://dwt3u1ouk201c" path="res://Scripts/main_menu.gd" id="1_cp0ys"]
 [ext_resource type="StyleBox" uid="uid://g4fdnll2ql2b" path="res://styles/beige_panel_main_menu.tres" id="2_n45e2"]
 [ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_panel_theme.tres" id="3_opfnp"]
 [ext_resource type="StyleBox" uid="uid://5mrth1v5twsw" path="res://styles/beige_panel_theme_item.tres" id="4_cp0ys"]
@@ -12,6 +13,7 @@ bg_color = Color(1, 1, 1, 1)
 expand_margin_top = 3.0
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1314988250]
+script = ExtResource("1_cp0ys")
 
 [node name="Title" type="Label" parent="." unique_id=655321629]
 z_index = 10
@@ -24,7 +26,6 @@ theme_override_font_sizes/font_size = 64
 text = "CRYPTOFISHING"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1816866553]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -87,10 +88,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_opfnp")
 [node name="RichTextLabel" type="RichTextLabel" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=281652543]
 layout_mode = 2
 size_flags_vertical = 3
+bbcode_enabled = true
 text = "TYPE:
+RARITY: 
 QUALITY:
 SIZE:
-RARITY: 
 VALUE:"
 
 [node name="PanelContainer2" type="PanelContainer" parent="Stats/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=1735621883]
@@ -123,3 +125,5 @@ z_index = 5
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "NEW GAME"
+
+[connection signal="pressed" from="PanelContainer2/NewGame" to="." method="_on_new_game_pressed"]

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://djy3nary6d55g" path="res://Scenes/sign.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cpb2da1b3udh4" path="res://Scenes/quota_chest.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://bus3m8h41ladh" path="res://Scenes/shopkeeper.tscn" id="7_6bp64"]
+[ext_resource type="PackedScene" uid="uid://cystqxx5x78c1" path="res://Scenes/main_menu.tscn" id="8_344ge"]
 
 [node name="Main" type="Node" unique_id=1802096875 groups=["main_scene"]]
 script = ExtResource("1_8gbba")
@@ -39,5 +40,8 @@ position = Vector2(-74, -36)
 [node name="Shopkeeper" parent="." unique_id=653466603 instance=ExtResource("7_6bp64")]
 position = Vector2(81, 16)
 
+[node name="MainMenu" parent="." unique_id=1314988250 instance=ExtResource("8_344ge")]
+
 [connection signal="gold_updated" from="Player" to="." method="_on_player_gold_updated"]
 [connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
+[connection signal="new_game" from="MainMenu" to="." method="_on_main_menu_new_game"]

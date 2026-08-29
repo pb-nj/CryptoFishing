@@ -1,11 +1,11 @@
 extends Node
 
 @onready var second_timer = $SecondTimer
+@onready var menu = $MainMenu
 
 func _ready():
-	
-	
-	new_game()
+	InteractionManager.can_interact = false
+	menu.update_main_menu()
 
 
 func _on_player_gold_updated(amount: int) -> void:
@@ -18,21 +18,28 @@ func _on_second_timer_timeout() -> void:
 		
 		
 		$HUD.update_timer(UpgradeManager.time_remaining)
-	else:
+	elif UpgradeManager.time_remaining == 0:
 		second_timer.stop()
+		game_over()
 
 func new_game():
-	# enable everything
-	InteractionManager.can_interact = true
 	
 	Global.score = 0
-	$Player.gold = 100000
+	$Player.gold = 0
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
 	UpgradeManager.catch_chance_level[0] = 0
 	UpgradeManager.strength_level[0] = 0
 	UpgradeManager.bait_level[0] = 0
 	UpgradeManager.rare_level[0] = 0
 	
+	
+	
+	await get_tree().create_timer(0.1).timeout
+	#hide menu
+	menu.hide()
+	
+	# enable everything
+	InteractionManager.can_interact = true
 	$Player.position = $SpawnPoint.position
 	second_timer.start()
 	$HUD.update_timer(UpgradeManager.time_remaining)
@@ -62,3 +69,9 @@ func pause_timer():
 	second_timer.paused = true
 func unpause_timer():
 	second_timer.paused = false
+
+func show_menu() -> void:
+	menu.show()
+
+func _on_main_menu_new_game() -> void:
+	new_game()
