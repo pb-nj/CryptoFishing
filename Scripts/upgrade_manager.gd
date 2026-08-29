@@ -10,15 +10,14 @@ var strength_level = [0]
 var bait_level = [0]
 var rare_level = [0]
 
-var upgrade_costs = [20,50,100,500,1000,2500,5000]
-
 var catch_chance_levels = [5,8,12,17,23,30,33,36,40]
 
 var rare_levels = [1,2,4,10,15,20,25]
 
 var bait_levels = [
 	[100,0,0,0,0,0,0,0],
-	[85,15,0,0,0,0,0,0],
+	[90,10,0,0,0,0,0,0],
+	[75,23,2,0,0,0,0,0],
 	[60,35,5,0,0,0,0,0],
 	[30,35,30,5,0,0,0,0],
 	[5,10,50,30,5,0,0,0],
@@ -34,7 +33,7 @@ var bait_levels = [
 	
 ]
 
-var strength_levels = [3]
+var strength_levels = [3,4,5]
 
 var quotas = [
 	[50, 5],
@@ -126,9 +125,9 @@ class Upgrade:
 			upgrade_costs.append(round(price_scaling*previous_value))
 
 var upgrades = [
-	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,100,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
-	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,100,500,1000,2500,10000], strength_levels, strength_level,1.3,1,true,true),
-	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [50,100,500,1000,5000], catch_chance_levels, catch_chance_level,2.0),
+	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,150,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
+	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,500,1000,2500,10000], strength_levels, strength_level,1.3,2,true,true),
+	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [50,250,750,1500,5000], catch_chance_levels, catch_chance_level,2.0),
 	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,1500,7500,15000,25000,50000], rare_levels, rare_level,1.0),
 ]
 

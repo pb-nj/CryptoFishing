@@ -16,10 +16,10 @@ func generate_question(difficulty):
 		question_answer = generate_level_5()
 	elif difficulty == 6:
 		question_answer = generate_level_6()
-	elif difficulty >= 7 and difficulty < 1000:
+	elif difficulty == 7:
 		question_answer = generate_level_7()
-	elif difficulty >= 1000:
-		question_answer = generate_level_1000()
+	elif difficulty >= 8:
+		question_answer = generate_level_8()
 	return question_answer
 
 func generate_level_1():
@@ -41,6 +41,39 @@ func generate_level_1():
 	return [question, a+b]
 
 func generate_level_3():
+	var random = randi_range(1,100)
+	var question: String
+	var answer: int
+	
+	if random <= 33:
+		var a =  randi_range(1,15)
+		var b =  randi_range(1,15)
+		var c =  randi_range(1,15)
+		if a+b+c >30:
+			c =  randi_range(1,5)
+		question = str(a)+" + "+str(b)+" + "+str(c)
+		answer = a+b+c
+	elif random <= 66:
+		var a =  randi_range(1,10)
+		var b =  randi_range(1,10)
+		var c =  randi_range(1,10)
+		var d =  randi_range(1,10)
+		if a+b+c+d >25:
+			d =  randi_range(1,3)
+		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)
+		answer = a+b+c+d
+	elif random <= 100:
+		var a =  randi_range(1,6)
+		var b =  randi_range(1,6)
+		var c =  randi_range(1,6)
+		var d =  randi_range(1,6)
+		var e =  randi_range(1,6)
+		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)+" + "+str(e)
+		answer = a+b+c+d+e
+	
+	return [question, answer]
+
+func generate_two_digit_add_sub():
 	var a = 1
 	var b = 1
 	a = randi_range(10,99)
@@ -85,24 +118,19 @@ func generate_level_2():
 	return [question, answer]
 
 func generate_level_4():
-	var a = 1
-	var b = 1
-	a = randi_range(100,999)
-	b = randi_range(100,999)
-	var question = str(a) + " + " + str(b)
+	var a = randi_range(10,15)
+	var b = randi_range(10,15)
+	var question = str(a) + " x " + str(b)
+	var answer = a*b
 	
 	if randi_range(1,2) == 1:
-		
-		# ensures that we never go into negatives
-		if b > a:
-			var c = b 
-			b = a
-			a = c
-			
-		question = str(a) + " - " + str(b)
-		b = -b
-
-	return [question, a+b]
+		# division instead
+		while a%b != 0 or a/b ==1:
+			a = randi_range(100,225)
+		question = str(a)+ " / " + str(b)
+		answer = a/b
+	
+	return [question, answer]
 
 func generate_level_5():
 	var a = randi_range(7,20)
@@ -186,5 +214,11 @@ func generate_level_7():
 	
 	return [question, int(answer)]
 
-func generate_level_1000():
-	return ["This fish is the last of it's kind. By catching this fish you will render an entire species extinct. The question is 1 + 1. The choice is yours.", 2]
+func generate_level_8():
+	var question: String
+	var answer: int
+	return [question, answer]
+
+func _ready():
+	for i in range(10):
+		print(generate_question(4))
