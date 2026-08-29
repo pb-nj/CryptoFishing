@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cpb2da1b3udh4" path="res://Scenes/quota_chest.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://bus3m8h41ladh" path="res://Scenes/shopkeeper.tscn" id="7_6bp64"]
 
-[node name="Main" type="Node" unique_id=1802096875]
+[node name="Main" type="Node" unique_id=1802096875 groups=["main_scene"]]
 script = ExtResource("1_8gbba")
 
 [node name="Layer0" type="TileMapLayer" parent="." unique_id=87515274]

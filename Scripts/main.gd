@@ -21,3 +21,8 @@ func _on_second_timer_timeout() -> void:
 		$HUD.update_timer(UpgradeManager.time_remaining)
 	else:
 		second_timer.stop()
+
+func pause_timer():
+	second_timer.paused = true
+func unpause_timer():
+	second_timer.paused = false

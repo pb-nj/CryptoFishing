@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dkb35pr2f4hdw" path="res://Scripts/shop.gd" id="1_io27d"]
 [ext_resource type="PackedScene" uid="uid://cbw67gutqoblb" path="res://Scenes/shop_item.tscn" id="2_fdj0q"]
 [ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="2_io27d"]
+[ext_resource type="FontFile" uid="uid://bl5kr8yxltp6l" path="res://Game Assets Cryptofishing/monogram.ttf" id="5_k6jq0"]
 
 [node name="Shop" type="CanvasLayer" unique_id=1341785830]
 script = ExtResource("1_io27d")
@@ -34,7 +35,8 @@ theme = ExtResource("2_io27d")
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1624152374]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("5_k6jq0")
+theme_override_font_sizes/font_size = 64
 text = "UPGRADES"
 horizontal_alignment = 1
 

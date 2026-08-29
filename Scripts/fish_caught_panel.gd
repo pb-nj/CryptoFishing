@@ -32,7 +32,7 @@ func _on_tween_finished():
 	text_finished = true
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("fish"):
+	if event.is_action_pressed("fish") or event.is_action_pressed("escape"):
 		if text_finished:
 			closed.emit()
 			queue_free()

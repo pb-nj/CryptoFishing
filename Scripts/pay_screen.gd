@@ -18,7 +18,7 @@ func _ready():
 	update_button()
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") or event.is_action_pressed("escape") :
 		closed.emit()
 		queue_free()
 

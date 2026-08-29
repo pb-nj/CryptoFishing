@@ -61,8 +61,10 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 theme = ExtResource("3_asrp6")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
 text = "PAY 100$"
 
 [connection signal="pressed" from="VBoxContainer2/Button" to="." method="_on_button_pressed"]
