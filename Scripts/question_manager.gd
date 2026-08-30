@@ -226,5 +226,6 @@ func generate_level_8():
 	return [question, int(answer)]
 
 func _ready():
-	for i in range(10):
-		print(generate_question(8))
+	#for i in range(10):
+	#	print(generate_question(8))
+	pass

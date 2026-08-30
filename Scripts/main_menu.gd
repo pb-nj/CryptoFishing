@@ -5,6 +5,7 @@ signal new_game
 @onready var high_score = $Stats/VBoxContainer/PanelContainer/Label
 @onready var fanciest_fish_text = $Stats/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
 @onready var fanciest_fish_image = $Stats/VBoxContainer/PanelContainer2/VBoxContainer/PanelContainer2/PanelContainer/TextureRect
+@onready var highest_quota_reached = $Stats/VBoxContainer/PanelContainer3/Label
 
 func _ready():
 	update_main_menu()
@@ -23,8 +24,10 @@ func update_main_menu():
 		space = ""
 		bracket = ""
 	high_score.text = "HIGH SCORE: "+str(Global.high_score)
+	highest_quota_reached.text = "HIGHEST QUOTA REACHED: "+str(Global.highest_quota_reached)
 	fanciest_fish_text.text = "TYPE: " + fish.get_name() +"\nRARITY: " + "[color=" + rarity_colour + "]" + fish.get_rarity()+"[/color]"+"\nQUALITY: "+ "[color=" + quality_colour + "]" + fish.get_quality() + space  + "★".repeat(num_stars) + bracket+ "[/color]"+"\nSIZE: "+ fish_size +"\nVALUE: [color=#006400]$"+str(fish.get_value()) +"[/color]"
 	fanciest_fish_image.texture = Global.fanciest_fish.get_image()
+	
 
 #You caught a [color=" + colour + "]" + "★".repeat(num_stars) + space2 + fish.get_quality() +  "[/color] "+ fish.get_size()  + space  + "[color=" + str(name_colour) + "]"+ fish.get_name()  + "[/color]! It's worth [color=#006400]$" +str(fish.get_value())+"[/color]!\n\n"+fish.get_flavour() 
 

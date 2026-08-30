@@ -25,7 +25,7 @@ func _on_second_timer_timeout() -> void:
 func new_game():
 	
 	Global.score = 0
-	$Player.gold = 10000
+	$Player.gold = 0
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
 	UpgradeManager.catch_chance_level[0] = 0
 	UpgradeManager.strength_level[0] = 0
@@ -65,6 +65,8 @@ func update_new_highscore():
 	if Global.score > Global.high_score:
 		Global.high_score = Global.score
 		#save to json
+	if UpgradeManager.current_quota > Global.highest_quota_reached:
+		Global.highest_quota_reached = UpgradeManager.current_quota
 func pause_timer():
 	second_timer.paused = true
 func unpause_timer():

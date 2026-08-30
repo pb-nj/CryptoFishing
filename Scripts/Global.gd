@@ -2,6 +2,7 @@ extends Node
 
 var score = 0
 var high_score = 0
+var highest_quota_reached = 0
 #var fishie = Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this??????!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Ultra-Rare")
 var nothing_type = Fish_type.new("Nothing", "", 0, 0, preload("uid://2g7yij54c22v"),"Common")
 var fanciest_fish = Fish.new(nothing_type, "Basic", "")
