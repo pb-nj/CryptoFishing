@@ -50,7 +50,7 @@ func generate_level_2():
 		# division instead
 		while a%b != 0:
 			a = randi_range(10,30)
-		question = str(a)+ " / " + str(b)
+		question = str(a)+ " ÷ " + str(b)
 		answer = a/b
 	
 	return [question, answer]
@@ -90,7 +90,7 @@ func generate_level_4():
 		# division instead
 		while a%b != 0 or a/b ==1 or a/b > 12:
 			a = randi_range(49,144)
-		question = str(a)+ " / " + str(b)
+		question = str(a)+ " ÷ " + str(b)
 		answer = a/b
 	
 	return [question, answer]
@@ -151,7 +151,7 @@ func generate_level_6():
 		var b = randi_range(11,15)
 		while a%b != 0:
 			a = randi_range(100,225)
-		question = str(a)+ " / " + str(b)
+		question = str(a)+ " ÷ " + str(b)
 		answer = a/b
 	
 	else:
@@ -227,5 +227,5 @@ func generate_level_8():
 
 func _ready():
 	#for i in range(10):
-	#	print(generate_question(8))
+	#	print(generate_question(2))
 	pass
