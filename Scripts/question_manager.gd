@@ -40,170 +40,181 @@ func generate_level_1():
 
 	return [question, a+b]
 
-func generate_level_3():
-	var random = randi_range(1,100)
-	var question: String
-	var answer: int
-	
-	if random <= 33:
-		var a =  randi_range(1,15)
-		var b =  randi_range(1,15)
-		var c =  randi_range(1,15)
-		if a+b+c >30:
-			c =  randi_range(1,5)
-		question = str(a)+" + "+str(b)+" + "+str(c)
-		answer = a+b+c
-	elif random <= 66:
-		var a =  randi_range(1,10)
-		var b =  randi_range(1,10)
-		var c =  randi_range(1,10)
-		var d =  randi_range(1,10)
-		if a+b+c+d >25:
-			d =  randi_range(1,3)
-		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)
-		answer = a+b+c+d
-	elif random <= 100:
-		var a =  randi_range(1,6)
-		var b =  randi_range(1,6)
-		var c =  randi_range(1,6)
-		var d =  randi_range(1,6)
-		var e =  randi_range(1,6)
-		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)+" + "+str(e)
-		answer = a+b+c+d+e
-	
-	return [question, answer]
-
-func generate_two_digit_add_sub():
-	var a = 1
-	var b = 1
-	a = randi_range(10,99)
-	b = randi_range(10,99)
-	var question = str(a) + " + " + str(b)
-	
-	if randi_range(1,2) == 1:
-		
-		# ensures that we never go into negatives
-		if b > a:
-			var c = b 
-			b = a
-			a = c
-			
-		question = str(a) + " - " + str(b)
-		b = -b
-	
-	if randi_range(1,100) == 1:
-		question = "6" 
-		a = 7
-		b = 0
-	if randi_range(1,100) == 1:
-		question = "2"
-		a = 4
-		b = 0
-
-	return [question, a+b]
-
 func generate_level_2():
-	var a = randi_range(3,9)
-	var b = randi_range(3,9)
+	var a = randi_range(2,6)
+	var b = randi_range(2,6)
 	var question = str(a) + " x " + str(b)
 	var answer = a*b
 	
 	if randi_range(1,2) == 1:
 		# division instead
 		while a%b != 0:
-			a = randi_range(10,81)
+			a = randi_range(10,30)
 		question = str(a)+ " / " + str(b)
 		answer = a/b
 	
 	return [question, answer]
 
+func generate_level_3():
+	var random = randi_range(1,3)
+	var answer: int
+	var question: String
+	if random == 1:
+		var a = randi_range(1,9)
+		var b = randi_range(1,9)
+		var c = randi_range(1,9)
+		while (a+b+c)%3 != 0:
+			c = randi_range(1,9)
+		question = "What is the average of: " + str(a) + ", " + str(b) + ", " + str(c) 
+		answer = (a+b+c)/3
+	else:
+		var a = randi_range(1,5)
+		var b = randi_range(1,9)
+		var c = randi_range(1,9)
+		if random == 2:
+			question = "f(x) = " + str(a) +"x + " + str(b) +", f(" + str(c)+") = ?"
+			answer = a*c + b
+		else:
+			question = "f(x) = " + str(a) +"x - " + str(b) +", f(" + str(c)+") = ?"
+			answer = a*c - b
+		
+	return [question,answer]
+
 func generate_level_4():
-	var a = randi_range(10,15)
-	var b = randi_range(10,15)
+	var a = randi_range(7,12)
+	var b = randi_range(7,12)
 	var question = str(a) + " x " + str(b)
 	var answer = a*b
 	
 	if randi_range(1,2) == 1:
 		# division instead
-		while a%b != 0 or a/b ==1:
-			a = randi_range(100,225)
+		while a%b != 0 or a/b ==1 or a/b > 12:
+			a = randi_range(49,144)
 		question = str(a)+ " / " + str(b)
 		answer = a/b
 	
 	return [question, answer]
 
 func generate_level_5():
-	var a = randi_range(7,20)
-	var b = randi_range(7,20)
-	var question = str(a) + " x " + str(b)
-	var answer = a*b
+	var random = randi_range(1,100)
+	var question: String
+	var answer: int
 	
-	if randi_range(1,2) == 1:
-		# division instead
-		a = randi_range(99,300)
-		b = randi_range(3,6)
-		while a%b != 0:
-			a = randi_range(99,300)
-		question = str(a)+ " / " + str(b)
-		answer = a/b
+	if random <= 33:
+		var a =  randi_range(1,12)
+		var b =  randi_range(1,12)
+		var c =  randi_range(1,12)
+		
+		question = str(a)+" + "+str(b)+" + "+str(c)
+		answer = a+b+c
+	elif random <= 66:
+		var a =  randi_range(1,7)
+		var b =  randi_range(1,7)
+		var c =  randi_range(1,7)
+		var d =  randi_range(1,7)
+		
+		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)
+		answer = a+b+c+d
+	elif random <= 100:
+		
+		var a = randi_range(10,99)
+		var b = randi_range(10,99)
+		question = str(a) + " + " + str(b)
+		
+		if randi_range(1,2) == 1:
+			# ensures that we never go into negatives
+			if b > a:
+				var c = b 
+				b = a
+				a = c
+			question = str(a) + " - " + str(b)
+			b = -b
+		answer = a + b
 	
 	return [question, answer]
 
 func generate_level_6():
 	var random = randi_range(1,3)
-	var a = randi_range(5,9)
-	var b = randi_range(5,9)
-	var c = randi_range(5,9)
-	var question = str(a) + " x " + str(b) + " x " + str(c)
-	var answer = a*b*c
+	var question: String
+	var answer: int
 	
 	if random == 1:
-		a = randi_range(1,99)
-		b = randi_range(50,200)
-		c = randi_range(80,999)
-		question = str(a) + " + " + str(b) + " + " + str(c)
-		answer = a + b + c
+		
+		var a = randi_range(11,15)
+		var b = randi_range(11,15)
+		question = str(a) + " x " + str(b)
+		answer = a*b
+	
 	elif random == 2:
-		a = randi_range(99,300)
-		b = randi_range(5,10)
-		question = str(a)+ " % " + str(b) + " (remainder)"
-		answer = a%b
+		# division instead
+		var a = randi_range(100,225)
+		var b = randi_range(11,15)
+		while a%b != 0:
+			a = randi_range(100,225)
+		question = str(a)+ " / " + str(b)
+		answer = a/b
+	
+	else:
+		var sum = randi_range(16,19)
+		var a = randi_range(2,9)
+		var b = randi_range(2,9)
+		var c = sum - a - b
+		if c <= 1:
+			c = 2
+		question = str(a) + " x " + str(b) + " x " + str(c)
+		answer = a*b*c
 	
 	return [question, answer]
 
 func generate_level_7():
-	var random = randi_range(1,100)
+	var random = randi_range(1,3)
 	
-	var a
-	var b
 	
-	var question = ""
-	var answer = ""
+	var question: String
+	var answer: int
 	
 	if random == 1:
-		a = randi_range(1000,9999)
-		b = randi_range(1000,9999)
-		answer = a * b 
-		question = str(a) + " x " + str(b) + " (the answer is "+ str(answer)  +")"
+		var max = randi_range(7,9)
+		var b = randi_range(3,max-2)
+		var a = max - b
 		
-	elif random <=34:
-		a = randi_range(3,6)
+		question = str(a)+ "^" + str(b) 
+		answer = a**b
+	elif random == 2:
+		var a = randi_range(13,20)
+		question = "sqrt("+str(a**2) + ")"
+		answer = a
+	else:
+		var max = randi_range(7,9)
+		var b = randi_range(2,max-2)
+		var a = max - b
+		var c = a**b
+		question = "log(" + str(a)+")" + str(c)
+		answer = b
+	
+	return [question, int(answer)]
+
+func generate_level_8():
+	var question: String
+	var answer: int
+	var random = randi_range(1,100)
+	
+	if random <= 40:
+		var a = randi_range(99,300)
+		var b = randi_range(5,10)
+		question = str(a)+ " % " + str(b) + " (remainder)"
+		answer = a%b
+	
+	elif random <= 50:
+		var a = randi_range(3,6)
 		question = str(a)+ "!"
 		answer = a
 		for i in range(2, a):
 			answer = answer * i
-			
-	elif random <=67:
-		var max = randi_range(7,9)
-		b = randi_range(3,max-2)
-		a = max - b
-		
-		question = str(a)+ "^" + str(b) 
-		answer = a**b
+	
 	else:
 		if randi_range(1,2) == 1:
 			# sine
-			
 			var deg = 90 * randi_range(0,10)
 			question = "sin(" + str(deg)+ ")"
 			answer = sin(deg_to_rad(deg)) 
@@ -211,14 +222,9 @@ func generate_level_7():
 			var deg = 90 * randi_range(0,10)
 			question = "cos(" + str(deg)+ ")"
 			answer = cos(deg_to_rad(deg)) 
-	
+		
 	return [question, int(answer)]
-
-func generate_level_8():
-	var question: String
-	var answer: int
-	return [question, answer]
 
 func _ready():
 	for i in range(10):
-		print(generate_question(4))
+		print(generate_question(8))
