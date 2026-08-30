@@ -49,15 +49,18 @@ theme = ExtResource("2_gdxnu")
 
 [node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=1619495012]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_8yanq")
 theme_override_font_sizes/font_size = 64
 text = "GAME OVER !!!"
 horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=2060785966]
+custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
 text = "Didn't make the quota huh, better luck next time! You really are \"sleeping with the fishes\" now."
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="PanelContainer5" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1541867733]
 layout_mode = 2
@@ -157,3 +160,5 @@ layout_mode = 2
 text = "Nice Catch!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

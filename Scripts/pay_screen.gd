@@ -18,7 +18,7 @@ func _ready():
 	update_button()
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") or event.is_action_pressed("escape") :
+	if (event.is_action_pressed("interact") or event.is_action_pressed("escape")) and not InteractionManager.disabled:
 		closed.emit()
 		queue_free()
 

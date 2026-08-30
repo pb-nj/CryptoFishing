@@ -2,10 +2,42 @@ extends Node
 
 @onready var second_timer = $SecondTimer
 @onready var menu = $MainMenu
+@export var end_screen: PackedScene
 
 func _ready():
 	InteractionManager.can_interact = false
+	load_data()
 	menu.update_main_menu()
+	
+func load_data():
+	var data : Array
+	if  FileAccess.file_exists("user://savegame.save"):
+		data = [0,0,"Basic","","None","-1"]
+	else:
+		var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
+		var json_string = save_file.get_line()
+		var json = JSON.new()
+		json.parse(json_string)
+		data = json.data
+	
+	Global.high_score = int(data[0])
+	Global.highest_quota_reached = int(data[1])
+	var quality = data[2]
+	var fish_size = data[3]
+	var fish_rarity = data[4]
+	var fish_type_index = data[5]
+	if fish_rarity == "None":
+		# it is a fish of nothing rarity
+		Global.fanciest_fish = Global.Fish.new(Global.nothing_type,quality,fish_size)
+	elif fish_rarity == "Common":
+		Global.fanciest_fish = Global.Fish.new(Global.ordinary_fish_types[fish_type_index],quality,fish_size)
+	elif fish_rarity == "Rare":
+		Global.fanciest_fish = Global.Fish.new(Global.rare_fish_types[fish_type_index],quality,fish_size)
+	elif fish_rarity == "Ultra-Rare":
+		Global.fanciest_fish = Global.Fish.new(Global.ultra_rare_fish_types[fish_type_index],quality,fish_size)
+		
+
+
 
 
 func _on_player_gold_updated(amount: int) -> void:
@@ -13,14 +45,19 @@ func _on_player_gold_updated(amount: int) -> void:
 
 
 func _on_second_timer_timeout() -> void:
+	
+		
 	if UpgradeManager.time_remaining > 0:
 		UpgradeManager.time_remaining -= 1
 		
 		
-		$HUD.update_timer(UpgradeManager.time_remaining)
+		update_timer()
 	elif UpgradeManager.time_remaining == 0:
 		second_timer.stop()
 		game_over()
+
+func update_timer():
+	$HUD.update_timer(UpgradeManager.time_remaining)
 
 func new_game():
 	
@@ -39,41 +76,55 @@ func new_game():
 	menu.hide()
 	
 	# enable everything
+	Global.player_disabled = false
+	InteractionManager.disabled = false
 	InteractionManager.can_interact = true
 	$Player.position = $SpawnPoint.position
+	$Player.reset()
 	second_timer.start()
 	$HUD.update_timer(UpgradeManager.time_remaining)
 
 func you_win():
 	'''for when the player reaches the quota of $50 000'''
 	InteractionManager.can_interact = false
+	InteractionManager.disabled = true
+	
 	pause_timer()
 	
-	update_new_highscore()
-	# allow option to continue
-	# show score
-	# show most valuable fish caught this round
-	Global.round_fanciest_fish
+	# show you win screen
+	var win_screen = end_screen.instantiate()
+	get_tree().root.add_child(win_screen)
+	win_screen.display_win()
+	win_screen.button_pressed.connect(unpause_timer)
+	
 
 func game_over():
-	update_new_highscore()
+	
 	
 	# disable player
 	InteractionManager.can_interact = false
+	Global.player_disabled = true
+	
+	# show gameover screen
+	var gameover_screen = end_screen.instantiate()
+	get_tree().root.add_child(gameover_screen)
+	gameover_screen.display_loss()
+	#gameover_screen.queue_free()
+	gameover_screen.button_pressed.connect(show_menu)
 
-func update_new_highscore():
-	if Global.score > Global.high_score:
-		Global.high_score = Global.score
-		#save to json
-	if UpgradeManager.current_quota > Global.highest_quota_reached:
-		Global.highest_quota_reached = UpgradeManager.current_quota
+
 func pause_timer():
 	second_timer.paused = true
 func unpause_timer():
+	InteractionManager.disabled = false
 	second_timer.paused = false
+	
 
 func show_menu() -> void:
+	$Player.position = $SpawnPoint.position
 	menu.show()
+	menu.update_main_menu()
 
 func _on_main_menu_new_game() -> void:
 	new_game()
+	

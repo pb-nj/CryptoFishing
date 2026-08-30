@@ -8,6 +8,7 @@ const base_text = "[E] to "
 
 var active_areas = []
 var can_interact = true
+var disabled = false
 
 func register_area(area: InteractionArea):
 	active_areas.push_back(area)
@@ -34,7 +35,7 @@ func _sort_by_distance_to_player(area1, area2):
 	return area1_to_player < area2_to_player
 
 func _input(event):
-	if event.is_action_pressed("interact") && can_interact:
+	if not disabled and event.is_action_pressed("interact") && can_interact:
 		if active_areas.size() > 0:
 			can_interact = false
 			label.hide()

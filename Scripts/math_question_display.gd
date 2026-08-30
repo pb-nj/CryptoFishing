@@ -12,11 +12,15 @@ signal answered(answer)
 var total_time = 0
 
 func _ready():
+	if Global.player_disabled:
+		queue_free()
 	input_text.grab_focus()
 	
 	display_question("is the earth flat?", 3)
 
 func _process(delta):
+	if Global.player_disabled:
+		queue_free()
 	progress_bar.value = timer.time_left
 
 func display_question(question: String, time: int):

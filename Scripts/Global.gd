@@ -1,15 +1,18 @@
 extends Node
 
+var player_disabled = false
+
 var score = 0
 var high_score = 0
 var highest_quota_reached = 0
 #var fishie = Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this??????!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Ultra-Rare")
-var nothing_type = Fish_type.new("Nothing", "", 0, 0, preload("uid://2g7yij54c22v"),"Common")
+var nothing_type = Fish_type.new("Nothing", "", 0, 0, preload("uid://2g7yij54c22v"),"None")
 var fanciest_fish = Fish.new(nothing_type, "Basic", "")
 var round_fanciest_fish = Fish.new(nothing_type, "Basic", "")
 
 # rarities: Common, Rare, Ultra-Rare
 const rarity_colours = {
+	"None": "white",
 	"Common": "white",
 	"Rare": "#4169E1",
 	"Ultra-Rare": "Purple"
@@ -171,7 +174,7 @@ var temp_array_ordinary = [
 ]
 
 var rare_fish_types = [
-	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this?!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Rare")
+	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this?!", 20, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Rare")
 	
 ]
 
@@ -181,7 +184,7 @@ var temp_array_rare = [
 ]
 
 var ultra_rare_fish_types = [
-	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this??????!", 15, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Ultra-Rare")
+	Fish_type.new("Lanternfish", "How deep did the fishing rod have to go to catch this??????!", 30, 0, preload("res://Game Assets Cryptofishing/Fish Icons/tile_97.png"),"Ultra-Rare")
 	
 ]
 

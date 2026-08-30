@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhl3157ftsvja" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="TileSet" uid="uid://c414vl11ucppx" path="res://Tileset/main_tile_set.tres" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dhvxwo07yv2x4" path="res://Scenes/end_screen.tscn" id="2_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cw00152e5qcjf" path="res://Scenes/player.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://11biudkax3vg" path="res://Scenes/hud.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://djy3nary6d55g" path="res://Scenes/sign.tscn" id="5_kry3j"]
@@ -11,6 +12,7 @@
 
 [node name="Main" type="Node" unique_id=1802096875 groups=["main_scene"]]
 script = ExtResource("1_8gbba")
+end_screen = ExtResource("2_ynf5e")
 
 [node name="Layer0" type="TileMapLayer" parent="." unique_id=87515274]
 use_parent_material = true

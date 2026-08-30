@@ -14,11 +14,16 @@ func set_text(text):
 func set_image(image):
 	image_rect.texture = image
 
+func _process(delta: float) -> void:
+	if Global.player_disabled:
+		queue_free()
+		
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# text_label.set( "visible_characters", 0)
 	# display_text()
-	pass
+	if Global.player_disabled:
+		queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func display_text() -> void:

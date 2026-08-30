@@ -1,6 +1,7 @@
 extends Node
 
 @onready var player = get_tree().get_first_node_in_group("player")
+@onready var main = get_tree().get_first_node_in_group("main_scene")
 
 var time_remaining = 0
 var current_quota = 0
@@ -10,7 +11,7 @@ var strength_level = [0]
 var bait_level = [0]
 var rare_level = [0]
 
-var catch_chance_levels = [5,8,12,17,23,30,33,36,40]
+var catch_chance_levels = [5,6,9,12,17,23,30,33,36,40]
 
 var rare_levels = [1,2,4,10,15,20,25]
 
@@ -36,16 +37,20 @@ var bait_levels = [
 var strength_levels = [3,4,5]
 
 var quotas = [
-	[50, 5],
-	[250, 5],
-	[500, 5],
-	[750, 5],
-	[1000, 5],
+	[10,2.5],
+	[40,2.5],
+	[80, 2.5],
+	[120,2.5],
+	[200, 2.5],
+	[300,2.5],
+	[400, 2.5],
+	[500, 2.5],
 	[1500, 5],
 	[3000, 5],
 	[7000, 5],
 	[10000, 5],
 	[15000, 5],
+	[20000, 5],
 	[50000, 10],
 	
 ]
@@ -127,8 +132,8 @@ class Upgrade:
 var upgrades = [
 	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,150,500,1000,2500,10000,20000,40000], bait_levels, bait_level,1.5),
 	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,500,1000,2500,10000], strength_levels, strength_level,1.3,2,true,true),
-	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [50,250,750,1500,5000], catch_chance_levels, catch_chance_level,2.0),
-	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,1500,7500,15000,25000,50000], rare_levels, rare_level,1.0),
+	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [20,50,250,750,1500,5000], catch_chance_levels, catch_chance_level,2.0),
+	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [250,1500,7500,1500,25000,50000], rare_levels, rare_level,1.0),
 ]
 
 func player_pays(amount):
@@ -142,8 +147,12 @@ func can_pay_quota() -> bool:
 
 func quota_paid():
 	player_pays(get_current_quota())
+	if quotas[current_quota][0] == 50000:
+		main.you_win()
 	current_quota += 1
 	time_remaining += quotas[current_quota][1]*60
+	main.update_timer()
+	
 
 func get_current_quota() -> int:
 	return quotas[current_quota][0]

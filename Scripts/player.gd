@@ -31,6 +31,12 @@ func add_gold(amount: int):
 func _ready() -> void:
 	pass
 
+func reset():
+	fishing_timer.stop()
+	orientation = 0 
+	is_fishing = false
+	is_reeling = false
+	is_reading = false
 
 func cast_rod() -> void:
 	'''Causes fisher to fish'''
@@ -53,9 +59,10 @@ func get_tile_data():
 		return data.get_custom_data("type")
 
 func fish_chance_check():
-	if randi_range(1,100) <= UpgradeManager.catch_chance_levels[UpgradeManager.catch_chance_level[0]]:
-		fishing_timer.stop()
-		reel_in()
+	if not Global.player_disabled:
+		if randi_range(1,100) <= UpgradeManager.catch_chance_levels[UpgradeManager.catch_chance_level[0]]:
+			fishing_timer.stop()
+			reel_in()
 		
 
 
@@ -198,9 +205,7 @@ func retrieve(fish = null)->void:
 		
 		add_gold(fish.get_value())
 		
-		if fish.get_value()>Global.fanciest_fish.get_value():
-			Global.fanciest_fish = fish
-			# save to json
+		
 		if fish.get_value() > Global.round_fanciest_fish.get_value():
 			Global.round_fanciest_fish = fish
 		
@@ -265,13 +270,15 @@ func _move_state(delta):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	
-	# IMPORTANT: This has to occurs first or else character will immediately retrieve when they cast the rod
-	if is_fishing:
-		_fishing_state()
-	
-	elif InteractionManager.can_interact:
-		_move_state(delta)
-	else:
-		animated_sprite_2d.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
+	if not Global.player_disabled:
+		# IMPORTANT: This has to occurs first or else character will immediately retrieve when they cast the rod
+		if is_fishing:
+			_fishing_state()
+			#print("just fished")
+		
+		elif InteractionManager.can_interact:
+			_move_state(delta)
+		else:
+			animated_sprite_2d.play()
+			animated_sprite_2d.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
 		
