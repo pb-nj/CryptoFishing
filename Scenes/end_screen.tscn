@@ -1,12 +1,24 @@
 [gd_scene format=3 uid="uid://dhvxwo07yv2x4"]
 
 [ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_bhpww"]
+[ext_resource type="Script" uid="uid://baoip2g38lex" path="res://Scripts/end_screen.gd" id="1_wqrt5"]
 [ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="2_gdxnu"]
 [ext_resource type="FontFile" uid="uid://bl5kr8yxltp6l" path="res://Game Assets Cryptofishing/monogram.ttf" id="3_8yanq"]
 [ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_panel_theme.tres" id="4_8yanq"]
 [ext_resource type="Theme" uid="uid://bq5xccjfvcr05" path="res://styles/button_grey_theme.tres" id="4_gdxnu"]
+[ext_resource type="StyleBox" uid="uid://dy0dpja1ledk8" path="res://styles/beige_panel_buffer.tres" id="5_yk4qk"]
+[ext_resource type="StyleBox" uid="uid://dggim7b8slhh2" path="res://styles/light_beige_end_screen.tres" id="7_4wvcl"]
+[ext_resource type="Texture2D" uid="uid://2g7yij54c22v" path="res://Game Assets Cryptofishing/UI/iconCross_beige.png" id="7_p36t0"]
+[ext_resource type="StyleBox" uid="uid://bcx87q5ppxi3g" path="res://styles/light_beige_panel_compress_end_screen.tres" id="8_wwrcc"]
+[ext_resource type="StyleBox" uid="uid://1rpjfk3mkaph" path="res://styles/beige_panel_image.tres" id="9_fd7go"]
+[ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="12_no36o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhupi"]
+bg_color = Color(1, 1, 1, 1)
+expand_margin_top = 3.0
 
 [node name="EndScreen" type="CanvasLayer" unique_id=1129103505]
+script = ExtResource("1_wqrt5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=892704810]
 anchors_preset = 8
@@ -20,7 +32,7 @@ offset_right = 500.0
 offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = -50
+theme_override_constants/separation = -40
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=490940640]
 custom_minimum_size = Vector2(1000, 550)
@@ -47,21 +59,82 @@ layout_mode = 2
 text = "Didn't make the quota huh, better luck next time! You really are \"sleeping with the fishes\" now."
 horizontal_alignment = 1
 
-[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=663387022]
+[node name="PanelContainer5" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1541867733]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("5_yk4qk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5" unique_id=621194035]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer" unique_id=663387022]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_8yanq")
 
-[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer2" unique_id=1829653752]
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer2" unique_id=1829653752]
 layout_mode = 2
-text = "HIGH SCORE: "
+text = "SCORE: "
+horizontal_alignment = 1
 
-[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=473593728]
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer" unique_id=473593728]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_8yanq")
 
-[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer3" unique_id=654565967]
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer3" unique_id=654565967]
 layout_mode = 2
-text = "HIGHEST QUOTA REACHED: "
+text = "QUOTA REACHED: "
+horizontal_alignment = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer" unique_id=1477861168]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("7_4wvcl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4" unique_id=1678497437]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=1260331069]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1765093203]
+layout_mode = 2
+text = "FANCIEST FISH CAUGHT"
+
+[node name="Panel" type="Panel" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1912816514]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xhupi")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=2099153980]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "TYPE:
+RARITY: 
+QUALITY:
+SIZE:
+VALUE:"
+
+[node name="Panel" type="Panel" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=632678138]
+custom_minimum_size = Vector2(275, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("4_8yanq")
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=1319151361]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_wwrcc")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer/PanelContainer2" unique_id=1270242997]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("9_fd7go")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/VBoxContainer/PanelContainer5/VBoxContainer/PanelContainer4/HBoxContainer/PanelContainer2/PanelContainer" unique_id=743120251]
+layout_mode = 2
+texture = ExtResource("7_p36t0")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=1858561770]
 custom_minimum_size = Vector2(400, 75)
@@ -70,3 +143,17 @@ size_flags_horizontal = 4
 theme = ExtResource("4_gdxnu")
 theme_override_font_sizes/font_size = 48
 text = "MAIN MENU"
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=605257214]
+offset_left = 810.00006
+offset_top = 302.0
+offset_right = 953.6675
+offset_bottom = 360.62875
+rotation = 0.1308997
+theme = ExtResource("12_no36o")
+
+[node name="Label" type="Label" parent="PanelContainer2" unique_id=75954967]
+layout_mode = 2
+text = "Nice Catch!"
+horizontal_alignment = 1
+vertical_alignment = 1
