@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bl5kr8yxltp6l"
-path="res://.godot/imported/monogram.ttf-756e585424d4bc35ad4a67551f73d45f.fontdata"
+path="res://.godot/imported/monogram.ttf-96dbccb9484446d2896fcceacaf18d41.fontdata"
 
 [deps]
 
-source_file="res://Game Assets Cryptofishing/monogram.ttf"
-dest_files=["res://.godot/imported/monogram.ttf-756e585424d4bc35ad4a67551f73d45f.fontdata"]
+source_file="res://Game Assets Cryptofishing/fonts/monogram.ttf"
+dest_files=["res://.godot/imported/monogram.ttf-96dbccb9484446d2896fcceacaf18d41.fontdata"]
 
 [params]
 

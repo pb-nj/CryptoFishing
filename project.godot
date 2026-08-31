@@ -13,7 +13,7 @@ config_version=5
 config/name="Cryptofishing"
 run/main_scene="uid://bp45t21f8u6lp"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://b12u3khw5uxij"
 
 [autoload]
 
@@ -25,7 +25,10 @@ UpgradeManager="*uid://bbhyiiegvu5yw"
 [display]
 
 window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
+
+[gui]
+
+theme/custom_font="uid://d1kgcl4fho3s8"
 
 [input]
 

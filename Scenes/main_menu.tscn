@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cystqxx5x78c1"]
 
-[ext_resource type="Texture2D" uid="uid://f2y2jyyq3cvc" path="res://Game Assets Cryptofishing/UI/Screenshot 2026-08-28 212658.png" id="1_48xlc"]
 [ext_resource type="Script" uid="uid://dwt3u1ouk201c" path="res://Scripts/main_menu.gd" id="1_cp0ys"]
 [ext_resource type="StyleBox" uid="uid://g4fdnll2ql2b" path="res://styles/beige_panel_main_menu.tres" id="2_n45e2"]
 [ext_resource type="StyleBox" uid="uid://bn184beet5bwj" path="res://styles/light_beige_panel_theme.tres" id="3_opfnp"]
@@ -41,7 +40,6 @@ grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="PanelContainer" unique_id=1583810602]
 layout_mode = 2
-texture = ExtResource("1_48xlc")
 expand_mode = 2
 stretch_mode = 4
 

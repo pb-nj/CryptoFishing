@@ -45,3 +45,9 @@ func _input(event):
 			
 			can_interact = true
 			main.unpause_timer()
+
+func pause_timer():
+	main.pause_timer()
+
+func unpause_timer():
+	main.unpause_timer()

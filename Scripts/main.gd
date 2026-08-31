@@ -11,7 +11,7 @@ func _ready():
 	
 func load_data():
 	var data : Array
-	if  FileAccess.file_exists("user://savegame.save"):
+	if not FileAccess.file_exists("user://savegame.save"):
 		data = [0,0,"Basic","","None","-1"]
 	else:
 		var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
@@ -83,6 +83,7 @@ func new_game():
 	$Player.reset()
 	second_timer.start()
 	$HUD.update_timer(UpgradeManager.time_remaining)
+	$HUD.set_gold($Player.gold, true)
 
 func you_win():
 	'''for when the player reaches the quota of $50 000'''

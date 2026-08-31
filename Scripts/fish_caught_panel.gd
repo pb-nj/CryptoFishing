@@ -27,6 +27,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func display_text() -> void:
+	InteractionManager.pause_timer()
+	
 	var duration = text_label.get_parsed_text().length() * 0.025
 	
 	text_tween = create_tween()
@@ -40,6 +42,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("fish") or event.is_action_pressed("escape"):
 		if text_finished:
 			closed.emit()
+			InteractionManager.unpause_timer()
 			queue_free()
 			
 		else:
