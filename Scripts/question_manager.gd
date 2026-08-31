@@ -55,32 +55,32 @@ func generate_level_2():
 	
 	return [question, answer]
 
-func generate_level_3():
+func generate_level_5():
 	var random = randi_range(1,3)
 	var answer: int
 	var question: String
 	if random == 1:
-		var a = randi_range(1,9)
-		var b = randi_range(1,9)
-		var c = randi_range(1,9)
+		var a = randi_range(1,12)
+		var b = randi_range(2,12)
+		var c = randi_range(4,12)
 		while (a+b+c)%3 != 0:
-			c = randi_range(1,9)
-		question = "What is the average of: " + str(a) + ", " + str(b) + ", " + str(c) 
+			c = randi_range(4,12)
+		question = "What is the average of:  " + str(a) + ", " + str(b) + ", " + str(c) 
 		answer = (a+b+c)/3
 	else:
-		var a = randi_range(1,5)
+		var a = randi_range(1,7)
 		var b = randi_range(1,9)
 		var c = randi_range(1,9)
 		if random == 2:
-			question = "f(x) = " + str(a) +"x + " + str(b) +", f(" + str(c)+") = ?"
+			question = "f(x) = " + str(a) +"x + " + str(b) +",   f(" + str(c)+") = ?"
 			answer = a*c + b
 		else:
-			question = "f(x) = " + str(a) +"x - " + str(b) +", f(" + str(c)+") = ?"
+			question = "f(x) = " + str(a) +"x - " + str(b) +",   f(" + str(c)+") = ?"
 			answer = a*c - b
 		
 	return [question,answer]
 
-func generate_level_4():
+func generate_level_3():
 	var a = randi_range(7,12)
 	var b = randi_range(7,12)
 	var question = str(a) + " x " + str(b)
@@ -95,23 +95,23 @@ func generate_level_4():
 	
 	return [question, answer]
 
-func generate_level_5():
+func generate_level_4():
 	var random = randi_range(1,100)
 	var question: String
 	var answer: int
 	
 	if random <= 33:
-		var a =  randi_range(1,12)
-		var b =  randi_range(1,12)
-		var c =  randi_range(1,12)
+		var a =  randi_range(3,12)
+		var b =  randi_range(3,12)
+		var c =  randi_range(3,12)
 		
 		question = str(a)+" + "+str(b)+" + "+str(c)
 		answer = a+b+c
 	elif random <= 66:
-		var a =  randi_range(1,7)
-		var b =  randi_range(1,7)
-		var c =  randi_range(1,7)
-		var d =  randi_range(1,7)
+		var a =  randi_range(2,7)
+		var b =  randi_range(2,7)
+		var c =  randi_range(2,7)
+		var d =  randi_range(2,7)
 		
 		question = str(a)+" + "+str(b)+" + "+str(c)+" + "+str(d)
 		answer = a+b+c+d

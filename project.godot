@@ -25,6 +25,7 @@ UpgradeManager="*uid://bbhyiiegvu5yw"
 [display]
 
 window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
 
 [gui]
 

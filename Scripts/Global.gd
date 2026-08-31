@@ -72,10 +72,10 @@ const size_modifiers = {
 
 const size_difficulties = {
 	"" : 0,
-	"Little" : 0,
-	"Infinitesimally Small": 1,
-	"Big" : 0,
-	"Colossal" : 1
+	"Little" : 1,
+	"Infinitesimally Small": 2,
+	"Big" : 1,
+	"Colossal" : 2
 }
 
 
@@ -159,7 +159,7 @@ class Fish:
 
 var ordinary_fish_types = [
 	Fish_type.new("Seaweed", "Maybe I should save this for dinner tonight if I manage to somehow pay off my debt...", 3, 0, preload("uid://bjo3xuejkhxii"),"Common"),
-	Fish_type.new("Chedder Jalapeño Cheetos", "Wait it's somehow still sealed?! How did this get tossed into the ocean?!", 12, 0, preload("uid://dcgxckjxfo31y"),"Common"),
+	Fish_type.new("Bag of Chedder Jalapeño Cheetos", "Wait it's somehow still sealed?! How did this get tossed into the ocean?!", 12, 0, preload("uid://dcgxckjxfo31y"),"Common"),
 	Fish_type.new("Ancient Book", "The title on the book says Tartuffe, it looks like some kind of french comedy play? Strange, maybe I should read it later...", 7, 0,  preload("uid://bkoibluldk8rj"),"Common"),
 	Fish_type.new("Real Arya T-Shirt", "'I AM ARYA 4 REAL FOR SURE YES YES YES VERY TRUE I AM REAL'", 15, 0,  preload("uid://c26gbq6rd47jv"),"Common"),
 	Fish_type.new("Crab", "Why the hell would a crab be on my fishing rod?!", 8, 0,  preload("uid://baaj04jrgxn2"),"Common"),
@@ -168,11 +168,11 @@ var ordinary_fish_types = [
 	Fish_type.new("Angelfish", "This cute little angel's not gonna save me from this island unfortunately.", 10, 0,  preload("uid://dgnfdcsf4rro4"),"Common"),
 	Fish_type.new("Starfish", "Wish upon this star with all my might that I'll get out of this 50 000$ debt that I'm in.", 6, 0,  preload("uid://ckut42g5f0tqu"),"Common"),
 	Fish_type.new("Sunfish", "Why is this guy called a sunfish? It's so chunky!", 15, 0,  preload("uid://u3xcpofvmi3p"),"Common"),
-	Fish_type.new("Clownfish", "Fun fact: did you know that clownfish always start their lives as male but can change their sex to female?", 8, 0,  preload("uid://b7n4qbht3tcqv"),"Common"),
+	Fish_type.new("Clownfish", "Fun fact: Did you know that clownfish always start their lives as male but can change their sex to female?", 8, 0,  preload("uid://b7n4qbht3tcqv"),"Common"),
 	Fish_type.new("Krill", "So I've basically just caught more bait with my bait.", 4, 0,  preload("uid://dh38hvhxsgt30"),"Common"),
 	Fish_type.new("Blue Tang", "Wait I just searched this guy up and apparently it's venemous!?", 12, 0,  preload("uid://crths5qq3v7w4"),"Common"),
-	Fish_type.new("Boxfish", "Looks just like the origami boxes that you can fold and inflate.", 13, 0,  preload("uid://c86kjosf6to6n"),"Common"),
-	Fish_type.new("Moon Jellyfish", "AHHHHHHHH- wait nvm this variety is not dangeorus to humans.", 10, 0,  preload("uid://dax6exippxm83"),"Common"),
+	Fish_type.new("Boxfish", "Looks just like the origami boxes that you can fold and inflate!", 13, 0,  preload("uid://c86kjosf6to6n"),"Common"),
+	Fish_type.new("Moon Jellyfish", "AHHHHHHHH- wait nvm this variety is not dangerous to humans.", 10, 0,  preload("uid://dax6exippxm83"),"Common"),
 	Fish_type.new("Seahorse", "Aw these little things are so cute.", 16, 0,  preload("uid://qw4iftd8j8nb"),"Common"),
 	Fish_type.new("Ocean Guppy", "Guppies are freshwater fish, wtf is this guy doing in the ocean?!", 7, 0,  preload("uid://j8s5aofr0twg"),"Common"),
 	Fish_type.new("Yellow Watchman Goby", "What happened to the Yellow Watchwomen Gobies?", 9, 0,  preload("uid://c3iuk3wu8v2do"),"Common"),

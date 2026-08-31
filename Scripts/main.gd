@@ -64,7 +64,7 @@ func new_game():
 	Global.score = 0
 	$Player.gold = 0
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
-	UpgradeManager.catch_chance_level[0] = 0
+	UpgradeManager.catch_chance_level[0] = 6
 	UpgradeManager.strength_level[0] = 0
 	UpgradeManager.bait_level[0] = 0
 	UpgradeManager.rare_level[0] = 0
