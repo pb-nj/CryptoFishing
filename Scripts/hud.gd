@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var money = $HBoxContainer/MoneyContainer/Money
 @onready var added_money = $HBoxContainer/Added_money
 @onready var time_remaining = $PanelContainer/VBoxContainer/timeLeft
+@onready var quota_label = $PanelContainer/VBoxContainer/Quota
 
 var total_money = 0
 var change = 0
@@ -10,8 +11,13 @@ var change = 0
 func _ready() -> void:
 	money.text = "$0"
 	time_remaining.set("theme_override_colors/font_color", Color("ffffffff"))
-	
+
+func update_quota_cost():
+	quota_label.text = "Next Quota: $" + str(UpgradeManager.get_current_quota())
+
 func update_timer(new_time: int):
+	update_quota_cost()
+	
 	if new_time == 0:
 		time_remaining.set("theme_override_colors/font_color", Color("ff0000"))
 		time_remaining.text = "0:00"

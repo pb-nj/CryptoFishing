@@ -3,6 +3,7 @@ extends Node
 @onready var second_timer = $SecondTimer
 @onready var menu = $MainMenu
 @export var end_screen: PackedScene
+var loading_disabled = false
 
 func _ready():
 	InteractionManager.can_interact = false
@@ -11,7 +12,7 @@ func _ready():
 	
 func load_data():
 	var data : Array
-	if not FileAccess.file_exists("user://savegame.save"):
+	if not FileAccess.file_exists("user://savegame.save") or loading_disabled:
 		data = [0,0,"Basic","","None","-1"]
 	else:
 		var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
@@ -61,13 +62,18 @@ func update_timer():
 
 func new_game():
 	
+	
 	Global.score = 0
-	$Player.gold = 0
+	Global.won = false
+	Global.round_fanciest_fish = Global.Fish.new(Global.nothing_type, "Basic", "")
+	$Player.gold = 5000
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
-	UpgradeManager.catch_chance_level[0] = 6
+	UpgradeManager.catch_chance_level[0] = 0
 	UpgradeManager.strength_level[0] = 0
 	UpgradeManager.bait_level[0] = 0
 	UpgradeManager.rare_level[0] = 0
+	UpgradeManager.current_quota = 0
+	UpgradeManager.money_paid = 0
 	
 	
 	
@@ -93,6 +99,7 @@ func you_win():
 	pause_timer()
 	
 	# show you win screen
+	Global.won = true
 	var win_screen = end_screen.instantiate()
 	get_tree().root.add_child(win_screen)
 	win_screen.display_win()

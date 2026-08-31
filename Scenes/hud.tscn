@@ -65,7 +65,7 @@ layout_mode = 2
 [node name="Quota" type="Label" parent="PanelContainer/VBoxContainer" unique_id=533247131]
 layout_mode = 2
 size_flags_vertical = 1
-text = "Time until Quota is due"
+text = "Next Quota: 10$"
 horizontal_alignment = 1
 
 [node name="Panel" type="Panel" parent="PanelContainer/VBoxContainer" unique_id=860219765]

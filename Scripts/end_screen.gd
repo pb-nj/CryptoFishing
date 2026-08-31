@@ -106,11 +106,11 @@ func save_data():
 		# it is a fish of nothing rarity
 		fish_type_index = -1
 	elif fish_rarity == "Common":
-		fish_type_index =Global.ordinary_fish_types.find(Global.fanciest_fish)
+		fish_type_index =Global.ordinary_fish_types.find(Global.fanciest_fish.get_type())
 	elif fish_rarity == "Rare":
-		fish_type_index =Global.rare_fish_types.find(Global.fanciest_fish)
+		fish_type_index =Global.rare_fish_types.find(Global.fanciest_fish.get_type())
 	elif fish_rarity == "Ultra-Rare":
-		fish_type_index = Global.ultra_rare_fish_types.find(Global.fanciest_fish)
+		fish_type_index = Global.ultra_rare_fish_types.find(Global.fanciest_fish.get_type())
 	
 	var data = [high_score,highest_quota_reached,quality,fish_size,fish_rarity,fish_type_index]
 	var json_string = JSON.stringify(data)

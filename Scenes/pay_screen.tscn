@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://c4twt8lxm3ine" path="res://Scripts/pay_screen.gd" id="1_y7fck"]
 [ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="2_y7fck"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_y7fck"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_4i4gq"]
+events = [SubResource("InputEventKey_y7fck")]
+
 [node name="pay_screen" type="CanvasLayer" unique_id=1601333393]
 script = ExtResource("1_y7fck")
 
@@ -39,6 +46,7 @@ theme = ExtResource("2_y7fck")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 disabled = true
+shortcut = SubResource("Shortcut_4i4gq")
 text = "Pay $500"
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

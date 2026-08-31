@@ -2,6 +2,7 @@ extends Node
 
 var player_disabled = false
 
+var won = false
 var score = 0
 var high_score = 0
 var highest_quota_reached = 0
@@ -22,7 +23,7 @@ const quality_modifiers = {
 	"Basic" : 1,
 	"Shimmering" : 2,
 	"Glittering" : 4,
-	"Glowing" : 13,
+	"Glowing" : 12,
 	"Divine" : 50,
 	"Sigma" : 103,
 	"Mythic": 502,
@@ -131,6 +132,8 @@ class Fish:
 		difficulty = type.get_difficulty() + quality_difficulties[quality] + size_difficulties[size]
 		value = type.get_value()*quality_modifiers[quality]*size_modifiers[size]
 		
+	func get_type():
+		return type
 	
 	func get_rarity():
 		return type.get_rarity()
