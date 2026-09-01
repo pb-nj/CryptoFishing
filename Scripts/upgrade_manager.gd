@@ -43,7 +43,7 @@ var bait_levels = [
 	
 ]
 
-var strength_levels = [3,4,5]
+var strength_levels = [3,4,5,7,9,12,15]
 
 var quotas = [
 	[10,2.5],
@@ -148,7 +148,7 @@ class Upgrade:
 
 var upgrades = [
 	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,150,250,500,750,1000,2000,3000,5000,7500,10000,13000,30000,60000,90000], bait_levels, bait_level,1.5),
-	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,300,500,750,1000,2000,3000,5000,10000], strength_levels, strength_level,1.3,2,true,true),
+	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,300,500,750,1000,2000,3000,5000,10000], strength_levels, strength_level,1.3,4,true,true),
 	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [20,50,150,750,1500,5000], catch_chance_levels, catch_chance_level,2.0),
 	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [300,1500,7500,15000,25000,50000], rare_levels, rare_level,1.0),
 ]
