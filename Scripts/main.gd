@@ -66,7 +66,7 @@ func new_game():
 	Global.score = 0
 	Global.won = false
 	Global.round_fanciest_fish = Global.Fish.new(Global.nothing_type, "Basic", "")
-	$Player.gold = 5000
+	$Player.gold = 0
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
 	UpgradeManager.catch_chance_level[0] = 0
 	UpgradeManager.strength_level[0] = 0
@@ -103,7 +103,7 @@ func you_win():
 	var win_screen = end_screen.instantiate()
 	get_tree().root.add_child(win_screen)
 	win_screen.display_win()
-	win_screen.button_pressed.connect(unpause_timer)
+	win_screen.button_pressed.connect(undisable)
 	
 
 func game_over():
@@ -123,8 +123,12 @@ func game_over():
 
 func pause_timer():
 	second_timer.paused = true
-func unpause_timer():
+
+func undisable():
 	InteractionManager.disabled = false
+
+func unpause_timer():
+	
 	second_timer.paused = false
 	
 

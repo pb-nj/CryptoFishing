@@ -65,10 +65,10 @@ const quality_difficulties = {
 
 const size_modifiers = {
 	"" : 1,
-	"Little" : 2,
-	"Infinitesimally Small": 9,
-	"Big" : 2,
-	"Colossal" : 9
+	"Little" : 3,
+	"Infinitesimally Small": 10,
+	"Big" : 3,
+	"Colossal" : 10
 }
 
 const size_difficulties = {

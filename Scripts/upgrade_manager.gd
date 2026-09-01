@@ -22,20 +22,20 @@ var bait_levels = [
 	[55,40,5,0,0,0,0,0], # 50
 	[30,35,30,5,0,0,0,0], # 150
 	[15,20,50,15,0,0,0,0], # 250
-	[10,15,55,20,0,0,0,0], # 500
-	[5,10,50,30,5,0,0,0], # 750
+	[5,15,55,25,0,0,0,0], # 500
+	[0,15,50,30,5,0,0,0], # 750
 	[0,5,40,40,15,0,0,0], #1000
 
-	[0,5,25,45,25,0,0,0], # 2000
-	[0,5,10,50,30,5,0,0], # 3000
-	[0,0,5,30,50,15,0,0], # 5000
-	[0,0,0,30,45,25,0,0], # 7500
+	[0,0,25,45,30,0,0,0], # 2000
+	[0,0,10,50,35,5,0,0], # 3000
+	[0,0,5,25,55,15,0,0], # 5000
+	[0,0,0,25,45,30,0,0], # 7500
 
-	[0,0,0,20,40,40,0,0], #7500
-	[0,0,0,5,30,65,0,0], #10 000
-	[0,0,0,0,15,75,10,0], # 20 000
+	[0,0,0,10,45,40,5,0], #7500
+	[0,0,0,5,30,55,10,0], #10 000
+	[0,0,0,0,15,70,15,0], # 20 000
 	[0,0,0,0,5,75,20,0], # 40 000
-	[0,0,0,0,0,60,40,0], # 80 000
+	[0,0,0,0,0,60,35,5], # 80 000
 	[0,0,0,0,0,15,80,5],
 	[0,0,0,0,0,5,85,10],
 	[0,0,0,0,0,0,80,20],
@@ -148,7 +148,7 @@ class Upgrade:
 
 var upgrades = [
 	Upgrade.new("Upgrade Bait", preload("uid://cwt422icgl3e8"),[20,50,150,250,500,750,1000,2000,3000,5000,7500,10000,13000,30000,60000,90000], bait_levels, bait_level,1.5),
-	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,500,1000,2000,3000,5000,10000], strength_levels, strength_level,1.3,2,true,true),
+	Upgrade.new("Rod Strength",preload("uid://3s1ukyfielpp"), [20,50,150,300,500,750,1000,2000,3000,5000,10000], strength_levels, strength_level,1.3,2,true,true),
 	Upgrade.new("Catch Chance",preload("uid://fsubh4d8ilyw"), [20,50,150,750,1500,5000], catch_chance_levels, catch_chance_level,2.0),
 	Upgrade.new("Rarer Fish",preload("uid://2bvpe5jpc0cj"), [300,1500,7500,15000,25000,50000], rare_levels, rare_level,1.0),
 ]
@@ -184,12 +184,12 @@ func _ready():
 		
 		quotas.append([int(round(1.2*previous_quota[0])),10])
 		
-	print(quotas)
+	#print(quotas)
 	
 	#player_pays(50)
-	print(upgrades[0].name)
-	print(upgrades[0].related_levels)
-	print(upgrades[0].upgrade_costs)
+	#print(upgrades[0].name)
+	#print(upgrades[0].related_levels)
+	#print(upgrades[0].upgrade_costs)
 	#print(upgrades[3].related_level)
 	#print(upgrades[3].level_scaling)
 	#print(upgrades[3].price_scaling)
