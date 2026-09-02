@@ -9,5 +9,5 @@ func _ready() -> void:
 
 func _on_timer_timeout() -> void:
 	if not playing:
-		if randi_range(1,120) == 1:
+		if randi_range(1,60) == 1:
 			play(1.0)

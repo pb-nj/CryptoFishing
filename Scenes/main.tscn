@@ -113,12 +113,12 @@ position = Vector2(165, -54)
 [node name="MainMenu" parent="." unique_id=1314988250 instance=ExtResource("8_344ge")]
 
 [node name="Waves" type="AudioStreamPlayer" parent="." unique_id=331822898]
-volume_db = -10.0
+volume_db = -15.0
 script = ExtResource("10_hptm8")
 wave_sounds = Array[AudioStream]([ExtResource("11_jkdf5"), ExtResource("12_wsu2k"), ExtResource("13_k12tt"), ExtResource("14_h1bgf")])
 
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=154787522]
-volume_db = -10.0
+volume_db = -15.0
 script = ExtResource("15_wsu2k")
 wave_sounds = Array[AudioStream]([ExtResource("16_b3802"), ExtResource("17_fevyy"), ExtResource("18_hibaj")])
 
