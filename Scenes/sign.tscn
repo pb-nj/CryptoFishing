@@ -4,13 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="1_m6mpx"]
 [ext_resource type="PackedScene" uid="uid://b41wxt8q6wtbi" path="res://Scenes/textbox.tscn" id="2_6c32n"]
 [ext_resource type="Texture2D" uid="uid://d0ut6ln2q36wm" path="res://Game Assets Cryptofishing/Interactables/Sign.png" id="2_hqvqy"]
+[ext_resource type="AudioStream" uid="uid://dfku4tu0q5yrl" path="res://Game Assets Cryptofishing/sounds/pop sound/pop1.wav" id="5_v8ien"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6c32n"]
 radius = 39.0
 height = 86.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8ien"]
-size = Vector2(16, 5)
+size = Vector2(16, 13)
 
 [node name="Sign" type="StaticBody2D" unique_id=1523650271]
 script = ExtResource("1_hqvqy")
@@ -24,8 +25,11 @@ position = Vector2(0, 21)
 shape = SubResource("CapsuleShape2D_6c32n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1179311137]
-position = Vector2(0, -5.5)
+position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_v8ien")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=711417316]
 texture = ExtResource("2_hqvqy")
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="." unique_id=1447858401]
+stream = ExtResource("5_v8ien")

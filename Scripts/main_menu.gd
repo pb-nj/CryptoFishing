@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal new_game
+signal sound_toggled(result: bool)
 
 @onready var high_score = $Stats/VBoxContainer/PanelContainer/Label
 @onready var fanciest_fish_text = $Stats/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
@@ -34,3 +35,7 @@ func update_main_menu():
 
 func _on_new_game_pressed() -> void:
 	new_game.emit()
+
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	sound_toggled.emit(toggled_on)

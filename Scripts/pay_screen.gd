@@ -3,6 +3,7 @@ extends CanvasLayer
 signal closed
 
 @onready var button = $PanelContainer/VBoxContainer/Button
+@onready var purchase = $ItemBought
 
 func update_button():
 	# disable button if there isn't enough money
@@ -24,5 +25,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_button_pressed() -> void:
+	purchase.play(0.0)
 	UpgradeManager.quota_paid()
 	update_button()

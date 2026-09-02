@@ -2,6 +2,13 @@ extends Node
 
 @onready var second_timer = $SecondTimer
 @onready var menu = $MainMenu
+@onready var waves = $Waves
+@onready var wind = $Wind
+@onready var seagulls = $Seagulls
+@onready var music = $Music
+
+
+
 @export var end_screen: PackedScene
 var loading_disabled = false
 
@@ -140,3 +147,8 @@ func show_menu() -> void:
 func _on_main_menu_new_game() -> void:
 	new_game()
 	
+
+
+func _on_main_menu_sound_toggled(result: bool) -> void:
+	var bus_idx = AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_mute(bus_idx, not result)

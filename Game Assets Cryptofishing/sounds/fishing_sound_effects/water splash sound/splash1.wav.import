@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://34aj0me57dl5"
+path="res://.godot/imported/splash1.wav-3d612c04975fbaff8a39c5dd86f5c061.sample"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/fishing_sound_effects/water splash sound/splash1.wav"
+dest_files=["res://.godot/imported/splash1.wav-3d612c04975fbaff8a39c5dd86f5c061.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

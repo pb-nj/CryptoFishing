@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1q5tlptmk12k"
+path="res://.godot/imported/beary_fishy_menu_screen_by_memoraphile_CC0.mp3-c58c00a5f0bbae791f1336d4df38122b.mp3str"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/ambience/fishing_game_sound_tracks/beary_fishy_menu_screen_by_memoraphile_CC0.mp3"
+dest_files=["res://.godot/imported/beary_fishy_menu_screen_by_memoraphile_CC0.mp3-c58c00a5f0bbae791f1336d4df38122b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

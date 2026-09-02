@@ -3,6 +3,8 @@ signal closed
 
 @export var shop_item: PackedScene
 @onready var horozontal_container = $PanelContainer/VBoxContainer/HBoxContainer
+@onready var purchase = $ItemBought
+
 var items = []
 
 func _ready():
@@ -16,6 +18,7 @@ func _ready():
 		#print_tree_pretty()
 
 func update_items():
+	purchase.play(0.0)
 	#print("updating items")
 	for item in items:
 		item.update_upgrade()

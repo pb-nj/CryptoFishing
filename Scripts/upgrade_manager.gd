@@ -46,7 +46,7 @@ var bait_levels = [
 var strength_levels = [3,4,5,7,9,12,15]
 
 var quotas = [
-	[10,2.5],
+	[10,3],
 	[25,2.5], # 10
 	[60, 2.5],
 	[100,2.5],

@@ -137,4 +137,25 @@ theme = ExtResource("8_yhxw7")
 theme_override_font_sizes/font_size = 48
 text = "NEW GAME"
 
+[node name="Label" type="Label" parent="." unique_id=172233733]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 53.0
+offset_top = -621.0
+offset_right = 151.0
+offset_bottom = -576.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Sound"
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=86698040]
+offset_left = 44.0
+offset_top = 77.0
+offset_right = 88.0
+offset_bottom = 101.0
+scale = Vector2(2, 2)
+button_pressed = true
+
 [connection signal="pressed" from="PanelContainer2/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]

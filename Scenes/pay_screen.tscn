@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cknjimlbo18ni" path="res://styles/beige_theme.tres" id="1_vjrp4"]
 [ext_resource type="Script" uid="uid://c4twt8lxm3ine" path="res://Scripts/pay_screen.gd" id="1_y7fck"]
 [ext_resource type="Theme" uid="uid://hm8y5wuheu0c" path="res://styles/green_theme.tres" id="2_y7fck"]
+[ext_resource type="AudioStream" uid="uid://cwq1wyatc8e8p" path="res://Game Assets Cryptofishing/sounds/coin sound/coinsplash.ogg" id="4_4i4gq"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_y7fck"]
 device = -1
@@ -48,5 +49,8 @@ theme_override_font_sizes/font_size = 24
 disabled = true
 shortcut = SubResource("Shortcut_4i4gq")
 text = "Pay $500"
+
+[node name="ItemBought" type="AudioStreamPlayer" parent="." unique_id=855666553]
+stream = ExtResource("4_4i4gq")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

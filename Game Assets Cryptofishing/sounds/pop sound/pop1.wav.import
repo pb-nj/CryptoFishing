@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfku4tu0q5yrl"
+path="res://.godot/imported/pop1.wav-88fb6db9608402113ad0bfd53f304cca.sample"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/pop sound/pop1.wav"
+dest_files=["res://.godot/imported/pop1.wav-88fb6db9608402113ad0bfd53f304cca.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

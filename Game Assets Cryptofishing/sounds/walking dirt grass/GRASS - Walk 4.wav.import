@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dvgewgvo2grv8"
+path="res://.godot/imported/GRASS - Walk 4.wav-f1ba5abd3e31330ace81cf2090c3cba1.sample"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/walking dirt grass/GRASS - Walk 4.wav"
+dest_files=["res://.godot/imported/GRASS - Walk 4.wav-f1ba5abd3e31330ace81cf2090c3cba1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

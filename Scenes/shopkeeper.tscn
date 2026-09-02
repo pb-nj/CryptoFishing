@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ciyfq7hubg21t" path="res://Scripts/shopkeeper.gd" id="1_7scxg"]
 [ext_resource type="PackedScene" uid="uid://1um7cy8rgy7" path="res://Interaction/interaction area/interaction_area.tscn" id="2_7scxg"]
 [ext_resource type="PackedScene" uid="uid://tekips3hcavk" path="res://Scenes/shop.tscn" id="2_fdy00"]
+[ext_resource type="AudioStream" uid="uid://dfku4tu0q5yrl" path="res://Game Assets Cryptofishing/sounds/pop sound/pop1.wav" id="5_rla2l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fdy00"]
 atlas = ExtResource("1_1e8i3")
@@ -42,7 +43,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_88pk2"]
-radius = 29.0
+radius = 49.010204
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4vf8j"]
 radius = 7.0
@@ -67,3 +68,6 @@ shape = SubResource("CircleShape2D_88pk2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=881657512]
 shape = SubResource("CapsuleShape2D_4vf8j")
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="." unique_id=702832467]
+stream = ExtResource("5_rla2l")

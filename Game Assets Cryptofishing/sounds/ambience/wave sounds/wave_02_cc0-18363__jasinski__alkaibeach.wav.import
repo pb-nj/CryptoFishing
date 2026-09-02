@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c3y0p3lajmfe0"
+path="res://.godot/imported/wave_02_cc0-18363__jasinski__alkaibeach.wav-621da7d100077db95ff3e3d3b411248e.sample"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/ambience/wave sounds/wave_02_cc0-18363__jasinski__alkaibeach.wav"
+dest_files=["res://.godot/imported/wave_02_cc0-18363__jasinski__alkaibeach.wav-621da7d100077db95ff3e3d3b411248e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

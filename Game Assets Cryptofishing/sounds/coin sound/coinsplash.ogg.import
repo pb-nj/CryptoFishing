@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cwq1wyatc8e8p"
+path="res://.godot/imported/coinsplash.ogg-1a3e135512123a508e76b89e3041f9ef.oggvorbisstr"
+
+[deps]
+
+source_file="res://Game Assets Cryptofishing/sounds/coin sound/coinsplash.ogg"
+dest_files=["res://.godot/imported/coinsplash.ogg-1a3e135512123a508e76b89e3041f9ef.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

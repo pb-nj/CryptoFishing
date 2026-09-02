@@ -18,6 +18,60 @@ var gold = 0
 @onready var fishing_timer = $FishingTimer
 @onready var tile_marker = $AnimatedSprite2D/tileMarker
 @onready var tileMap = get_parent().find_child("Layer0")
+@onready var play_catch = $Catch
+@onready var play_reel = $reeling
+@onready var play_fish = $Fish
+@onready var walking = $Walking
+
+
+
+
+
+
+
+
+@export var step_sounds: Array[AudioStream] = [
+	preload("uid://d0432sqs7rc4c"),
+	preload("uid://bwlq8rjc6eg30"),
+	preload("uid://bh55yj7px111b"),
+	preload("uid://dvgewgvo2grv8"),
+	preload("uid://cku2m1dmpn7cf"),
+	preload("uid://dwah5gwpg68tc"),
+	preload("uid://dbqayqsfm4uu4"),
+	preload("uid://bhe27xy2wf62e"),
+	
+]
+
+# Timer or distance tracker can control how often the sound plays
+var step_timer: float = 0.0
+@export var step_interval: float = 0.3
+
+func _process(delta: float) -> void:
+	var is_moving = velocity.length() > 0.0
+	
+	if is_moving:
+		step_timer += delta
+		if step_timer >= step_interval:
+			play_random_step()
+			step_timer = 0.0
+	else:
+		step_timer = step_interval # Reset so it plays immediately on the next step
+
+func play_random_step() -> void:
+	if step_sounds.is_empty():
+		return
+	# Pick a random sound from your list
+	walking.stream = step_sounds.pick_random()
+	walking.pitch_scale = randf_range(0.9, 1.1) # Optional: slight pitch variation
+	walking.play(0.0)
+
+
+
+
+
+
+
+
 
 func add_gold(amount: int):
 	if amount>0:
@@ -46,6 +100,7 @@ func cast_rod() -> void:
 	#reel_in()
 	
 	if get_tile_data() == "water":
+		play_fish.play(0.0)
 		fishing_timer.start()
 	else:
 		await get_tree().create_timer(0.3).timeout
@@ -70,6 +125,8 @@ func reel_in()->void:
 	is_reeling = true
 	animated_sprite_2d.animation = ["pulling down", "pulling up", "pulling right", "pulling left"][orientation]
 	animated_sprite_2d.play()
+	
+	play_reel.playing = true
 	await get_tree().create_timer(2.0).timeout
 	
 	var fish 
@@ -157,6 +214,7 @@ func reel_in()->void:
 	answered_correct = str(answer) == user_answer
 		
 	# if you got the question add money equal to the fish to your account and display fish on screen
+	play_reel.playing = false
 	
 	if answered_correct:
 		retrieve(fish)
@@ -171,6 +229,7 @@ func retrieve(fish = null)->void:
 	
 	if fish:
 		
+		play_catch.play(0.0)
 		# along with flavour text and value. Flavour text in special colour based on rarity
 		var space = " "
 		if fish.get_size() == "":
@@ -281,4 +340,5 @@ func _physics_process(delta: float) -> void:
 		else:
 			animated_sprite_2d.play()
 			animated_sprite_2d.animation = ["idle down", "idle up", "idle right", "idle left"][orientation]
-		
+	else:
+		play_reel.playing = false

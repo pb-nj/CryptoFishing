@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://d4a6af8011rsm" path="res://styles/light_beige.tres" id="2_io27d"]
 [ext_resource type="FontFile" uid="uid://bl5kr8yxltp6l" path="res://Game Assets Cryptofishing/fonts/monogram.ttf" id="5_k6jq0"]
 [ext_resource type="Texture2D" uid="uid://2g7yij54c22v" path="res://Game Assets Cryptofishing/UI/iconCross_beige.png" id="6_3ps1r"]
+[ext_resource type="AudioStream" uid="uid://cwq1wyatc8e8p" path="res://Game Assets Cryptofishing/sounds/coin sound/coinsplash.ogg" id="7_ymrm4"]
 
 [node name="Shop" type="CanvasLayer" unique_id=1341785830]
 script = ExtResource("1_io27d")
@@ -60,5 +61,8 @@ grow_horizontal = 0
 texture_normal = ExtResource("6_3ps1r")
 texture_hover = ExtResource("6_3ps1r")
 stretch_mode = 4
+
+[node name="ItemBought" type="AudioStreamPlayer" parent="." unique_id=545787085]
+stream = ExtResource("7_ymrm4")
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
