@@ -49,6 +49,7 @@ func load_data():
 
 
 func _on_player_gold_updated(amount: int) -> void:
+	update_new_highscore()
 	$HUD.set_gold(amount)
 
 
@@ -73,6 +74,10 @@ func new_game():
 	Global.score = 0
 	Global.won = false
 	Global.round_fanciest_fish = Global.Fish.new(Global.nothing_type, "Basic", "")
+	Global.high_quota = false
+	Global.new_high_score = false
+	Global.new_fancy_fish = false
+	
 	$Player.gold = 0
 	UpgradeManager.time_remaining = UpgradeManager.quotas[0][1]*60
 	UpgradeManager.catch_chance_level[0] = 0
@@ -129,6 +134,7 @@ func game_over():
 
 
 func pause_timer():
+	
 	second_timer.paused = true
 
 func undisable():
@@ -152,3 +158,41 @@ func _on_main_menu_new_game() -> void:
 func _on_main_menu_sound_toggled(result: bool) -> void:
 	var bus_idx = AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_mute(bus_idx, not result)
+
+func update_new_highscore():
+	if Global.score > Global.high_score:
+		Global.high_score = Global.score
+		Global.new_high_score = true
+		
+		
+	if UpgradeManager.current_quota > Global.highest_quota_reached:
+		Global.highest_quota_reached = UpgradeManager.current_quota
+		Global.high_quota = true
+	
+	if Global.round_fanciest_fish.get_value()>Global.fanciest_fish.get_value():
+		Global.fanciest_fish = Global.round_fanciest_fish
+		Global.new_fancy_fish = true
+			
+	save_data()
+
+func save_data():
+	var high_score = Global.high_score
+	var highest_quota_reached = Global.highest_quota_reached
+	var quality = Global.fanciest_fish.get_quality()
+	var fish_size = Global.fanciest_fish.get_size()
+	var fish_rarity = Global.fanciest_fish.get_rarity()
+	var fish_type_index : int
+	if fish_rarity == "None":
+		# it is a fish of nothing rarity
+		fish_type_index = -1
+	elif fish_rarity == "Common":
+		fish_type_index =Global.ordinary_fish_types.find(Global.fanciest_fish.get_type())
+	elif fish_rarity == "Rare":
+		fish_type_index =Global.rare_fish_types.find(Global.fanciest_fish.get_type())
+	elif fish_rarity == "Ultra-Rare":
+		fish_type_index = Global.ultra_rare_fish_types.find(Global.fanciest_fish.get_type())
+	
+	var data = [high_score,highest_quota_reached,quality,fish_size,fish_rarity,fish_type_index]
+	var json_string = JSON.stringify(data)
+	var save_file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	save_file.store_line(json_string)

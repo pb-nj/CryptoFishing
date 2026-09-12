@@ -12,9 +12,9 @@ var strength_level = [0]
 var bait_level = [0]
 var rare_level = [0]
 
-var catch_chance_levels = [8,11,14,18,23,28,33,37,41,45,50]
+var catch_chance_levels = [10,13,16,19,23,28,33,37,41,45,50]
 
-var rare_levels = [1,2,4,10,15,20,25]
+var rare_levels = [2,4,7,10,15,20,25]
 
 var bait_levels = [
 	[100,0,0,0,0,0,0,0],

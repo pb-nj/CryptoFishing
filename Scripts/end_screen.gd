@@ -16,9 +16,11 @@ signal button_pressed
 
 # IMPORTANT NOTE winning and losing messages shouldn't be too long or it breaks the text
 var losing_messages = [
-	"Didn't make the quota huh, better luck next time!",
-	"Friendly Tip: Hack into the game system and rig it to give you Legendary Ultra-Rare fish every catch.",
-	"You really are 'sleeping with the fishes' now."
+	"Didn't make the next quota huh, better luck next time!",
+	"Friendly Tip: Hack into the game system and rig it to give you Legendary Ultra-Rare Titanic fish every catch.",
+	"You really are 'sleeping with the fishes' now.",
+	"90% of gamblers quit before they win big, KEEP FISHING!",
+	"This run was clearly just bad luck and variance. One of these days your luck will improve!"
 ]
 
 var winning_messages = [
@@ -48,16 +50,16 @@ func update_screen():
 	var high_score = ""
 	var high_quota = ""
 	
-	if Global.score > Global.high_score:
+	if Global.new_high_score:
 		high_score = " (new highscore!)"
 		
-	if UpgradeManager.current_quota > Global.highest_quota_reached:
+	if Global.high_quota:
 		high_quota = " (new highest quota reached!)"
 	
 	score.text = "SCORE: "+str(Global.score)+high_score
 	quota.text = "QUOTA REACHED: "+str(UpgradeManager.current_quota)+high_quota
 	
-	if fish.get_value()>Global.fanciest_fish.get_value():
+	if Global.new_fancy_fish:
 		catch_text.text = "New Record!"
 	else:
 		catch_text.text = "Nice Catch!"

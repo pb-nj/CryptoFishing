@@ -141,16 +141,18 @@ func reel_in()->void:
 		type = Global.ordinary_fish_types.pick_random()
 	
 	var size: String 
-	var random = randi_range(1,100)
+	var random = randi_range(1,200)
 	
 	# generate size
 	if random <= 1:
+		size = "Titanic"
+	elif random <= 3:
 		size = "Infinitesimally Small"
-	elif random <= 2:
+	elif random <= 5:
 		size = "Colossal"
-	elif random <= 7:
+	elif random <= 15:
 		size = "Little"
-	elif random <= 12:
+	elif random <= 25:
 		size = "Big"
 	else:
 		size = ""
@@ -262,11 +264,11 @@ func retrieve(fish = null)->void:
 		# waits for panel to be closed
 		await panel.closed
 		
-		add_gold(fish.get_value())
-		
-		
 		if fish.get_value() > Global.round_fanciest_fish.get_value():
 			Global.round_fanciest_fish = fish
+		
+		add_gold(fish.get_value())
+		
 		
 	await get_tree().create_timer(0.7).timeout
 	
