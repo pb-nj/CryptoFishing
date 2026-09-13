@@ -80,6 +80,10 @@ text = "Different factors can increase the difficulty of catching a fish, such a
 position = Vector2(-248, -29)
 text = "Friendly Tip: Upgrading Bait gives you higher quality fish worth much more money, so it's a good idea to prioritize upgrading bait before other upgrades."
 
+[node name="Sign11" parent="Signs" unique_id=1541357645 instance=ExtResource("5_kry3j")]
+position = Vector2(-83, 197)
+text = "Credit to my friends, especially Nam, for playtesting, Pixilart.com for being the greatest pixel art drawing website out there, and to Vyrell on itch.io for many of the wonderful fish and character sprites. "
+
 [node name="Shopkeepers" type="Node2D" parent="." unique_id=2026801751]
 
 [node name="Shopkeeper" parent="Shopkeepers" unique_id=653466603 instance=ExtResource("7_6bp64")]
